@@ -1,0 +1,24 @@
+Analyze the Amazon India customer review and all customer images. Return exactly ONE JSON object describing the primary complaint.
+
+Domain: $domain
+Title: $title
+Review: $review
+
+Select the complaint in the title first; otherwise select the one discussed most in the review. Use only stated complaints, except when vague text is clarified by a visible defect. Do not guess causes or timing.
+
+Allowed group6 -> defect (choose one valid pair):
+$taxonomy
+Allowed part_scope -> part (choose one valid pair):
+$parts
+
+Damage: tears, holes, cracks, crushing, scratches, tampering, including packaging damage. Contamination: pests, mold, foreign objects, stains/dirt. Manufacturing: material (thin/cheap fabric, poor paper, pilling), stitching, print, intrinsic color defect, display without cracks, assembly. Wrong item/ordered size/color, counterfeit, missing items, used goods and expiry take priority as not_as_described; poor quality alone does not qualify. Function: malfunction (intact but works wrongly), performance, correct ordered size that does not fit, inconvenient design. Non_visual: taste/smell, book/media content, service, price, vague (only if no concrete issue in text or photos).
+
+Part is the affected item, not the evidence location. Use whole if no specific product component is identifiable, including size/fit. Expiry affects contents. Disposable packaging is product_package; reusable jars/bottles are container. label_doc only if the label/manual itself is wrong or missing. Service/price use none.
+
+Visibility must be exactly localized, diffuse, or not_visible. localized: a visible defect or evidence in an identifiable region, even if large. diffuse: clearly visible whole-product property without a specific region. not_visible: cannot visually confirm the complaint (e.g. invisible material quality, missing items, malfunction without visible proof, unsupported counterfeit claims). Seeing the affected part alone is not proof.
+
+For localized, choose ONE best image and 1–3 boxes on that image, representative first. Cover the defect region with reasonable margin. For diffuse/not_visible use []. Image indices are zero-based (Picture 1 = 0). bbox uses absolute pixel coordinates [x1,y1,x2,y2] in the processed image, top-left origin. target must be defect (actual defect) or evidence (visible proof, e.g. error message or expired date). Size tags, price tags and manual numbers alone are not proof. Never invent boxes.
+
+Output schema (replace placeholders with exact allowed codes; populate boxes for localized):
+{"group6":"<group>","defect":"<defect>","part_scope":"<scope>","part":"<part>","visibility":"<visibility>","boxes":[]}
+Each box has keys image_index, bbox, target. Return a single object, not an array; no Markdown, prose or extra keys.
