@@ -1,0 +1,27 @@
+model:
+  id: Qwen/Qwen2.5-VL-7B-Instruct
+  quantization: 4bit
+  min_pixels: 200704  # 256 * 28 * 28
+  max_pixels: 1003520 # 1280 * 28 * 28
+  max_images: 4
+  max_new_tokens: 256
+
+data:
+  id: CluVi-prometheus/cesamard-defect-v4
+  split: full
+  seed: 42
+  val_size: 100
+
+training:
+  output_dir: outputs/adapters/qlora-v1
+  learning_rate: 0.0002
+  epochs: 2
+  max_steps: -1
+  batch_size: 1
+  grad_accum: 8
+  max_length: 4096
+  save_steps: 100
+  logging_steps: 10
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
