@@ -1,0 +1,35 @@
+{
+  "events": 15,
+  "by_epoch_stage": {
+    "epoch-1:main": 15
+  },
+  "epoch_summaries": [
+    {
+      "epoch": 1,
+      "successful_updates": 881,
+      "initial_oom": 15,
+      "recovered": 15,
+      "retry_failed": 0,
+      "retry_unattempted": 0,
+      "total_steps": 881
+    },
+    {
+      "epoch": 2,
+      "successful_updates": 881,
+      "initial_oom": 0,
+      "recovered": 0,
+      "retry_failed": 0,
+      "retry_unattempted": 0,
+      "total_steps": 1762
+    },
+    {
+      "epoch": 3,
+      "successful_updates": 881,
+      "initial_oom": 0,
+      "recovered": 0,
+      "retry_failed": 0,
+      "retry_unattempted": 0,
+      "total_steps": 2643
+    }
+  ]
+}

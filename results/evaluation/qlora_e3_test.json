@@ -1,0 +1,156 @@
+{
+  "split": "test",
+  "overall": {
+    "part_scope": {
+      "n": 122,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.8688524590163934,
+      "macro_f1": 0.6153857906799083
+    },
+    "part": {
+      "n": 122,
+      "prediction_coverage": 0.9918032786885246,
+      "accuracy": 0.6967213114754098,
+      "macro_f1": 0.5543560606060606
+    },
+    "group6": {
+      "n": 176,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.7556818181818182,
+      "macro_f1": 0.7459521508003348
+    },
+    "group5": {
+      "n": 176,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.8011363636363636,
+      "macro_f1": 0.7655957767722474
+    },
+    "defect": {
+      "n": 122,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.7377049180327869,
+      "macro_f1": 0.6775650235779546
+    },
+    "visibility": {
+      "n": 176,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.7215909090909091,
+      "macro_f1": 0.6848407956253973
+    },
+    "grounding": {
+      "n": 56,
+      "mean_iou": 0.27745198871461035,
+      "iou_at_0_5": 0.23214285714285715,
+      "pointing_accuracy": 0.5535714285714286
+    },
+    "efficiency": {
+      "n": 185,
+      "retention_ratio_pct": 100.0,
+      "prefill_ms": 396.33433893322945,
+      "e2e_ms": 1540.493257343769,
+      "peak_vram_gb": 8.313179136
+    }
+  },
+  "test": {
+    "part_scope": {
+      "n": 122,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.8688524590163934,
+      "macro_f1": 0.6153857906799083
+    },
+    "part": {
+      "n": 122,
+      "prediction_coverage": 0.9918032786885246,
+      "accuracy": 0.6967213114754098,
+      "macro_f1": 0.5543560606060606
+    },
+    "group6": {
+      "n": 122,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.8278688524590164,
+      "macro_f1": 0.8014143768261975
+    },
+    "group5": {
+      "n": 122,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.8442622950819673,
+      "macro_f1": 0.8027057459844344
+    },
+    "defect": {
+      "n": 122,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.7377049180327869,
+      "macro_f1": 0.6775650235779546
+    },
+    "visibility": {
+      "n": 122,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.7131147540983607,
+      "macro_f1": 0.6686274509803921
+    },
+    "grounding": {
+      "n": 56,
+      "mean_iou": 0.27745198871461035,
+      "iou_at_0_5": 0.23214285714285715,
+      "pointing_accuracy": 0.5535714285714286
+    },
+    "efficiency": {
+      "n": 122,
+      "retention_ratio_pct": 100.0,
+      "prefill_ms": 406.30448050796986,
+      "e2e_ms": 1564.709436148405,
+      "peak_vram_gb": 8.313179136
+    }
+  },
+  "test_blind": {
+    "part_scope": {
+      "n": 0,
+      "prediction_coverage": null,
+      "accuracy": null,
+      "macro_f1": null
+    },
+    "part": {
+      "n": 0,
+      "prediction_coverage": null,
+      "accuracy": null,
+      "macro_f1": null
+    },
+    "group6": {
+      "n": 54,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.5925925925925926,
+      "macro_f1": 0.6150777327247916
+    },
+    "group5": {
+      "n": 54,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.7037037037037037,
+      "macro_f1": 0.6761818573583279
+    },
+    "defect": {
+      "n": 0,
+      "prediction_coverage": null,
+      "accuracy": null,
+      "macro_f1": null
+    },
+    "visibility": {
+      "n": 54,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.7407407407407407,
+      "macro_f1": 0.7220502235982112
+    },
+    "grounding": {
+      "n": 0,
+      "mean_iou": null,
+      "iou_at_0_5": null,
+      "pointing_accuracy": null
+    },
+    "efficiency": {
+      "n": 63,
+      "retention_ratio_pct": 100.0,
+      "prefill_ms": 396.33433893322945,
+      "e2e_ms": 1342.0681990683079,
+      "peak_vram_gb": 8.29325312
+    }
+  }
+}

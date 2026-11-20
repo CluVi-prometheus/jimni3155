@@ -1,0 +1,42 @@
+{
+  "config": {
+    "model": {
+      "id": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "quantization": "4bit",
+      "min_pixels": 200704,
+      "max_pixels": 1003520,
+      "max_images": 4,
+      "max_new_tokens": 512
+    },
+    "data": {
+      "id": "CluVi-prometheus/cesamard-defect-v4",
+      "split": "full",
+      "seed": 42,
+      "val_size": 100
+    },
+    "training": {
+      "learning_rate": 2e-05,
+      "epochs": 3,
+      "max_steps": -1,
+      "batch_size": 1,
+      "grad_accum": 1,
+      "max_length": 8192,
+      "save_steps": 300,
+      "logging_steps": 10,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05
+    }
+  },
+  "config_hash": "9aa1dc69395c",
+  "prompt_hash": "38abbceac852",
+  "train_rows": 881,
+  "planned_steps": 2643,
+  "trainable_parameters": 40370176,
+  "total_parameters": 8332536832,
+  "trainable_ratio_percent": 0.4845,
+  "training_duration_seconds": null,
+  "peak_training_memory_bytes": null,
+  "missing_measurements": "No explicit reliable training duration or peak-memory series found; not inferred from file timestamps",
+  "config_hash_scope": "Original config including omitted output_dir; hash is provenance, not hash of sanitized config"
+}
