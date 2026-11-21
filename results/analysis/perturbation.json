@@ -1,0 +1,952 @@
+{
+  "original": {
+    "all": {
+      "part_scope": {
+        "n": 100,
+        "base_accuracy": 0.91,
+        "accuracy": 0.91,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0
+      },
+      "part": {
+        "n": 100,
+        "base_accuracy": 0.82,
+        "accuracy": 0.82,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0
+      },
+      "group6": {
+        "n": 100,
+        "base_accuracy": 0.86,
+        "accuracy": 0.86,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0
+      },
+      "defect": {
+        "n": 100,
+        "base_accuracy": 0.83,
+        "accuracy": 0.83,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0
+      },
+      "visibility": {
+        "n": 100,
+        "base_accuracy": 0.86,
+        "accuracy": 0.86,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0
+      }
+    },
+    "localized": {
+      "part_scope": {
+        "n": 48,
+        "base_accuracy": 0.9166666666666666,
+        "accuracy": 0.9166666666666666,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0
+      },
+      "part": {
+        "n": 48,
+        "base_accuracy": 0.8125,
+        "accuracy": 0.8125,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0
+      },
+      "group6": {
+        "n": 48,
+        "base_accuracy": 0.8958333333333334,
+        "accuracy": 0.8958333333333334,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0
+      },
+      "defect": {
+        "n": 48,
+        "base_accuracy": 0.8541666666666666,
+        "accuracy": 0.8541666666666666,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0
+      },
+      "visibility": {
+        "n": 48,
+        "base_accuracy": 0.875,
+        "accuracy": 0.875,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0
+      }
+    },
+    "diffuse": {
+      "part_scope": {
+        "n": 9,
+        "base_accuracy": 1,
+        "accuracy": 1,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0
+      },
+      "part": {
+        "n": 9,
+        "base_accuracy": 1,
+        "accuracy": 1,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0
+      },
+      "group6": {
+        "n": 9,
+        "base_accuracy": 1,
+        "accuracy": 1,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0
+      },
+      "defect": {
+        "n": 9,
+        "base_accuracy": 1,
+        "accuracy": 1,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0
+      },
+      "visibility": {
+        "n": 9,
+        "base_accuracy": 0.6666666666666666,
+        "accuracy": 0.6666666666666666,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0
+      }
+    },
+    "not_visible": {
+      "part_scope": {
+        "n": 43,
+        "base_accuracy": 0.8837209302325582,
+        "accuracy": 0.8837209302325582,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0
+      },
+      "part": {
+        "n": 43,
+        "base_accuracy": 0.7906976744186046,
+        "accuracy": 0.7906976744186046,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0
+      },
+      "group6": {
+        "n": 43,
+        "base_accuracy": 0.7906976744186046,
+        "accuracy": 0.7906976744186046,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0
+      },
+      "defect": {
+        "n": 43,
+        "base_accuracy": 0.7674418604651163,
+        "accuracy": 0.7674418604651163,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0
+      },
+      "visibility": {
+        "n": 43,
+        "base_accuracy": 0.8837209302325582,
+        "accuracy": 0.8837209302325582,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0
+      }
+    }
+  },
+  "blur_light": {
+    "all": {
+      "part_scope": {
+        "n": 100,
+        "base_accuracy": 0.91,
+        "accuracy": 0.9,
+        "prediction_change_rate": 0.06,
+        "improved": 2,
+        "degraded": 3,
+        "entropy_delta": 0.025462904197956958
+      },
+      "part": {
+        "n": 100,
+        "base_accuracy": 0.82,
+        "accuracy": 0.76,
+        "prediction_change_rate": 0.15,
+        "improved": 3,
+        "degraded": 9,
+        "entropy_delta": 0.004448017335760899
+      },
+      "group6": {
+        "n": 100,
+        "base_accuracy": 0.86,
+        "accuracy": 0.83,
+        "prediction_change_rate": 0.09,
+        "improved": 3,
+        "degraded": 6,
+        "entropy_delta": 0.01919796074908845
+      },
+      "defect": {
+        "n": 100,
+        "base_accuracy": 0.83,
+        "accuracy": 0.79,
+        "prediction_change_rate": 0.11,
+        "improved": 2,
+        "degraded": 6,
+        "entropy_delta": 0.014062862751795819
+      },
+      "visibility": {
+        "n": 100,
+        "base_accuracy": 0.86,
+        "accuracy": 0.66,
+        "prediction_change_rate": 0.25,
+        "improved": 2,
+        "degraded": 22,
+        "entropy_delta": 0.10833094232504323
+      }
+    },
+    "localized": {
+      "part_scope": {
+        "n": 48,
+        "base_accuracy": 0.9166666666666666,
+        "accuracy": 0.875,
+        "prediction_change_rate": 0.08333333333333333,
+        "improved": 1,
+        "degraded": 3,
+        "entropy_delta": 0.04472563804885491
+      },
+      "part": {
+        "n": 48,
+        "base_accuracy": 0.8125,
+        "accuracy": 0.7291666666666666,
+        "prediction_change_rate": 0.20833333333333334,
+        "improved": 2,
+        "degraded": 6,
+        "entropy_delta": -0.017367244932166334
+      },
+      "group6": {
+        "n": 48,
+        "base_accuracy": 0.8958333333333334,
+        "accuracy": 0.7916666666666666,
+        "prediction_change_rate": 0.14583333333333334,
+        "improved": 1,
+        "degraded": 6,
+        "entropy_delta": 0.03385850909120336
+      },
+      "defect": {
+        "n": 48,
+        "base_accuracy": 0.8541666666666666,
+        "accuracy": 0.75,
+        "prediction_change_rate": 0.1875,
+        "improved": 1,
+        "degraded": 6,
+        "entropy_delta": 0.016670313488497693
+      },
+      "visibility": {
+        "n": 48,
+        "base_accuracy": 0.875,
+        "accuracy": 0.4791666666666667,
+        "prediction_change_rate": 0.4583333333333333,
+        "improved": 1,
+        "degraded": 20,
+        "entropy_delta": 0.24338182338181724
+      }
+    },
+    "diffuse": {
+      "part_scope": {
+        "n": 9,
+        "base_accuracy": 1,
+        "accuracy": 1,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": -3.2510162175943456e-05
+      },
+      "part": {
+        "n": 9,
+        "base_accuracy": 1,
+        "accuracy": 1,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": -0.0004554150897699098
+      },
+      "group6": {
+        "n": 9,
+        "base_accuracy": 1,
+        "accuracy": 1,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0077598529841351495
+      },
+      "defect": {
+        "n": 9,
+        "base_accuracy": 1,
+        "accuracy": 1,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": -0.004168155195320314
+      },
+      "visibility": {
+        "n": 9,
+        "base_accuracy": 0.6666666666666666,
+        "accuracy": 0.6666666666666666,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": -0.05169498918555999
+      }
+    },
+    "not_visible": {
+      "part_scope": {
+        "n": 43,
+        "base_accuracy": 0.8837209302325582,
+        "accuracy": 0.9069767441860465,
+        "prediction_change_rate": 0.046511627906976744,
+        "improved": 1,
+        "degraded": 0,
+        "entropy_delta": 0.009296567090935896
+      },
+      "part": {
+        "n": 43,
+        "base_accuracy": 0.7906976744186046,
+        "accuracy": 0.7441860465116279,
+        "prediction_change_rate": 0.11627906976744186,
+        "improved": 1,
+        "degraded": 3,
+        "entropy_delta": 0.029826237816930307
+      },
+      "group6": {
+        "n": 43,
+        "base_accuracy": 0.7906976744186046,
+        "accuracy": 0.8372093023255814,
+        "prediction_change_rate": 0.046511627906976744,
+        "improved": 2,
+        "degraded": 0,
+        "entropy_delta": 0.005226720038927154
+      },
+      "defect": {
+        "n": 43,
+        "base_accuracy": 0.7674418604651163,
+        "accuracy": 0.7906976744186046,
+        "prediction_change_rate": 0.046511627906976744,
+        "improved": 1,
+        "degraded": 0,
+        "entropy_delta": 0.014968014523013386
+      },
+      "visibility": {
+        "n": 43,
+        "base_accuracy": 0.8837209302325582,
+        "accuracy": 0.8604651162790697,
+        "prediction_change_rate": 0.06976744186046512,
+        "improved": 1,
+        "degraded": 2,
+        "entropy_delta": -0.008929729933787564
+      }
+    }
+  },
+  "blur_heavy": {
+    "all": {
+      "part_scope": {
+        "n": 100,
+        "base_accuracy": 0.91,
+        "accuracy": 0.87,
+        "prediction_change_rate": 0.06,
+        "improved": 1,
+        "degraded": 5,
+        "entropy_delta": 0.03357979306809284
+      },
+      "part": {
+        "n": 100,
+        "base_accuracy": 0.82,
+        "accuracy": 0.7,
+        "prediction_change_rate": 0.22,
+        "improved": 3,
+        "degraded": 15,
+        "entropy_delta": 0.002874576822894899
+      },
+      "group6": {
+        "n": 100,
+        "base_accuracy": 0.86,
+        "accuracy": 0.84,
+        "prediction_change_rate": 0.11,
+        "improved": 4,
+        "degraded": 6,
+        "entropy_delta": 0.04040654387622908
+      },
+      "defect": {
+        "n": 100,
+        "base_accuracy": 0.83,
+        "accuracy": 0.79,
+        "prediction_change_rate": 0.14,
+        "improved": 3,
+        "degraded": 7,
+        "entropy_delta": 0.013036051102223306
+      },
+      "visibility": {
+        "n": 100,
+        "base_accuracy": 0.86,
+        "accuracy": 0.57,
+        "prediction_change_rate": 0.38,
+        "improved": 3,
+        "degraded": 32,
+        "entropy_delta": 0.08586517895109637
+      }
+    },
+    "localized": {
+      "part_scope": {
+        "n": 48,
+        "base_accuracy": 0.9166666666666666,
+        "accuracy": 0.8125,
+        "prediction_change_rate": 0.10416666666666667,
+        "improved": 0,
+        "degraded": 5,
+        "entropy_delta": 0.044072528241258624
+      },
+      "part": {
+        "n": 48,
+        "base_accuracy": 0.8125,
+        "accuracy": 0.5833333333333334,
+        "prediction_change_rate": 0.3125,
+        "improved": 1,
+        "degraded": 12,
+        "entropy_delta": 0.034119657895243134
+      },
+      "group6": {
+        "n": 48,
+        "base_accuracy": 0.8958333333333334,
+        "accuracy": 0.7916666666666666,
+        "prediction_change_rate": 0.14583333333333334,
+        "improved": 1,
+        "degraded": 6,
+        "entropy_delta": 0.05248596102050366
+      },
+      "defect": {
+        "n": 48,
+        "base_accuracy": 0.8541666666666666,
+        "accuracy": 0.7291666666666666,
+        "prediction_change_rate": 0.20833333333333334,
+        "improved": 1,
+        "degraded": 7,
+        "entropy_delta": 0.018716904672359647
+      },
+      "visibility": {
+        "n": 48,
+        "base_accuracy": 0.875,
+        "accuracy": 0.2916666666666667,
+        "prediction_change_rate": 0.6875,
+        "improved": 1,
+        "degraded": 29,
+        "entropy_delta": 0.2078459597311877
+      }
+    },
+    "diffuse": {
+      "part_scope": {
+        "n": 9,
+        "base_accuracy": 1,
+        "accuracy": 1,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0007664980431501237
+      },
+      "part": {
+        "n": 9,
+        "base_accuracy": 1,
+        "accuracy": 1,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0042471329409939544
+      },
+      "group6": {
+        "n": 9,
+        "base_accuracy": 1,
+        "accuracy": 1,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0123569035754877
+      },
+      "defect": {
+        "n": 9,
+        "base_accuracy": 1,
+        "accuracy": 1,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": -0.0037699625096744662
+      },
+      "visibility": {
+        "n": 9,
+        "base_accuracy": 0.6666666666666666,
+        "accuracy": 0.6666666666666666,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": -0.03738889206945512
+      }
+    },
+    "not_visible": {
+      "part_scope": {
+        "n": 43,
+        "base_accuracy": 0.8837209302325582,
+        "accuracy": 0.9069767441860465,
+        "prediction_change_rate": 0.023255813953488372,
+        "improved": 1,
+        "degraded": 0,
+        "entropy_delta": 0.028734871368384162
+      },
+      "part": {
+        "n": 43,
+        "base_accuracy": 0.7906976744186046,
+        "accuracy": 0.7674418604651163,
+        "prediction_change_rate": 0.16279069767441862,
+        "improved": 2,
+        "degraded": 3,
+        "entropy_delta": -0.032290932398863395
+      },
+      "group6": {
+        "n": 43,
+        "base_accuracy": 0.7906976744186046,
+        "accuracy": 0.8604651162790697,
+        "prediction_change_rate": 0.09302325581395349,
+        "improved": 3,
+        "degraded": 0,
+        "entropy_delta": 0.03279339828975216
+      },
+      "defect": {
+        "n": 43,
+        "base_accuracy": 0.7674418604651163,
+        "accuracy": 0.813953488372093,
+        "prediction_change_rate": 0.09302325581395349,
+        "improved": 2,
+        "degraded": 0,
+        "entropy_delta": 0.01021217089618925
+      },
+      "visibility": {
+        "n": 43,
+        "base_accuracy": 0.8837209302325582,
+        "accuracy": 0.8604651162790697,
+        "prediction_change_rate": 0.11627906976744186,
+        "improved": 2,
+        "degraded": 3,
+        "entropy_delta": -0.02450204984563433
+      }
+    }
+  },
+  "noise_light": {
+    "all": {
+      "part_scope": {
+        "n": 100,
+        "base_accuracy": 0.91,
+        "accuracy": 0.92,
+        "prediction_change_rate": 0.01,
+        "improved": 1,
+        "degraded": 0,
+        "entropy_delta": 0.006362293344354839
+      },
+      "part": {
+        "n": 100,
+        "base_accuracy": 0.82,
+        "accuracy": 0.83,
+        "prediction_change_rate": 0.04,
+        "improved": 2,
+        "degraded": 1,
+        "entropy_delta": -0.003909238836460343
+      },
+      "group6": {
+        "n": 100,
+        "base_accuracy": 0.86,
+        "accuracy": 0.83,
+        "prediction_change_rate": 0.05,
+        "improved": 1,
+        "degraded": 4,
+        "entropy_delta": -0.024909026138457194
+      },
+      "defect": {
+        "n": 100,
+        "base_accuracy": 0.83,
+        "accuracy": 0.81,
+        "prediction_change_rate": 0.05,
+        "improved": 1,
+        "degraded": 3,
+        "entropy_delta": 0.00505763862545867
+      },
+      "visibility": {
+        "n": 100,
+        "base_accuracy": 0.86,
+        "accuracy": 0.8,
+        "prediction_change_rate": 0.06,
+        "improved": 0,
+        "degraded": 6,
+        "entropy_delta": -0.0014175175642873227
+      }
+    },
+    "localized": {
+      "part_scope": {
+        "n": 48,
+        "base_accuracy": 0.9166666666666666,
+        "accuracy": 0.9166666666666666,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.010592521303957861
+      },
+      "part": {
+        "n": 48,
+        "base_accuracy": 0.8125,
+        "accuracy": 0.8125,
+        "prediction_change_rate": 0.0625,
+        "improved": 1,
+        "degraded": 1,
+        "entropy_delta": -0.010540336349224492
+      },
+      "group6": {
+        "n": 48,
+        "base_accuracy": 0.8958333333333334,
+        "accuracy": 0.8125,
+        "prediction_change_rate": 0.08333333333333333,
+        "improved": 0,
+        "degraded": 4,
+        "entropy_delta": -0.04600801923273442
+      },
+      "defect": {
+        "n": 48,
+        "base_accuracy": 0.8541666666666666,
+        "accuracy": 0.7916666666666666,
+        "prediction_change_rate": 0.08333333333333333,
+        "improved": 0,
+        "degraded": 3,
+        "entropy_delta": 0.002761304091980795
+      },
+      "visibility": {
+        "n": 48,
+        "base_accuracy": 0.875,
+        "accuracy": 0.75,
+        "prediction_change_rate": 0.125,
+        "improved": 0,
+        "degraded": 6,
+        "entropy_delta": 0.004150856130127778
+      }
+    },
+    "diffuse": {
+      "part_scope": {
+        "n": 9,
+        "base_accuracy": 1,
+        "accuracy": 1,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 9.750880740789903e-05
+      },
+      "part": {
+        "n": 9,
+        "base_accuracy": 1,
+        "accuracy": 1,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.00013482046563661213
+      },
+      "group6": {
+        "n": 9,
+        "base_accuracy": 1,
+        "accuracy": 1,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": -0.0012777565176899468
+      },
+      "defect": {
+        "n": 9,
+        "base_accuracy": 1,
+        "accuracy": 1,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": -0.0011141347140774423
+      },
+      "visibility": {
+        "n": 9,
+        "base_accuracy": 0.6666666666666666,
+        "accuracy": 0.6666666666666666,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 0.0012246256501890053
+      }
+    },
+    "not_visible": {
+      "part_scope": {
+        "n": 43,
+        "base_accuracy": 0.8837209302325582,
+        "accuracy": 0.9069767441860465,
+        "prediction_change_rate": 0.023255813953488372,
+        "improved": 1,
+        "degraded": 0,
+        "entropy_delta": 0.002951412385554313
+      },
+      "part": {
+        "n": 43,
+        "base_accuracy": 0.7906976744186046,
+        "accuracy": 0.813953488372093,
+        "prediction_change_rate": 0.023255813953488372,
+        "improved": 1,
+        "degraded": 0,
+        "entropy_delta": 0.0026464855099072528
+      },
+      "group6": {
+        "n": 43,
+        "base_accuracy": 0.7906976744186046,
+        "accuracy": 0.813953488372093,
+        "prediction_change_rate": 0.023255813953488372,
+        "improved": 1,
+        "degraded": 0,
+        "entropy_delta": -0.006302741442215297
+      },
+      "defect": {
+        "n": 43,
+        "base_accuracy": 0.7674418604651163,
+        "accuracy": 0.7906976744186046,
+        "prediction_change_rate": 0.023255813953488372,
+        "improved": 1,
+        "degraded": 0,
+        "entropy_delta": 0.008912755315290368
+      },
+      "visibility": {
+        "n": 43,
+        "base_accuracy": 0.8837209302325582,
+        "accuracy": 0.8837209302325582,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": -0.008186383291315503
+      }
+    }
+  },
+  "noise_heavy": {
+    "all": {
+      "part_scope": {
+        "n": 100,
+        "base_accuracy": 0.91,
+        "accuracy": 0.92,
+        "prediction_change_rate": 0.03,
+        "improved": 2,
+        "degraded": 1,
+        "entropy_delta": 0.026005228777175943
+      },
+      "part": {
+        "n": 100,
+        "base_accuracy": 0.82,
+        "accuracy": 0.81,
+        "prediction_change_rate": 0.08,
+        "improved": 3,
+        "degraded": 4,
+        "entropy_delta": 0.023920824282939367
+      },
+      "group6": {
+        "n": 100,
+        "base_accuracy": 0.86,
+        "accuracy": 0.83,
+        "prediction_change_rate": 0.07,
+        "improved": 2,
+        "degraded": 5,
+        "entropy_delta": -0.01787243928047246
+      },
+      "defect": {
+        "n": 100,
+        "base_accuracy": 0.83,
+        "accuracy": 0.8,
+        "prediction_change_rate": 0.08,
+        "improved": 1,
+        "degraded": 4,
+        "entropy_delta": 0.0013043244365887098
+      },
+      "visibility": {
+        "n": 100,
+        "base_accuracy": 0.86,
+        "accuracy": 0.77,
+        "prediction_change_rate": 0.11,
+        "improved": 1,
+        "degraded": 10,
+        "entropy_delta": 0.035586677744259984
+      }
+    },
+    "localized": {
+      "part_scope": {
+        "n": 48,
+        "base_accuracy": 0.9166666666666666,
+        "accuracy": 0.8958333333333334,
+        "prediction_change_rate": 0.020833333333333332,
+        "improved": 0,
+        "degraded": 1,
+        "entropy_delta": 0.03278741317725083
+      },
+      "part": {
+        "n": 48,
+        "base_accuracy": 0.8125,
+        "accuracy": 0.7708333333333334,
+        "prediction_change_rate": 0.10416666666666667,
+        "improved": 1,
+        "degraded": 3,
+        "entropy_delta": 0.021947848120182318
+      },
+      "group6": {
+        "n": 48,
+        "base_accuracy": 0.8958333333333334,
+        "accuracy": 0.7916666666666666,
+        "prediction_change_rate": 0.10416666666666667,
+        "improved": 0,
+        "degraded": 5,
+        "entropy_delta": -0.037967080288855946
+      },
+      "defect": {
+        "n": 48,
+        "base_accuracy": 0.8541666666666666,
+        "accuracy": 0.7708333333333334,
+        "prediction_change_rate": 0.125,
+        "improved": 0,
+        "degraded": 4,
+        "entropy_delta": 0.0006107227200544678
+      },
+      "visibility": {
+        "n": 48,
+        "base_accuracy": 0.875,
+        "accuracy": 0.7083333333333334,
+        "prediction_change_rate": 0.16666666666666666,
+        "improved": 0,
+        "degraded": 8,
+        "entropy_delta": 0.05072022007501905
+      }
+    },
+    "diffuse": {
+      "part_scope": {
+        "n": 9,
+        "base_accuracy": 1,
+        "accuracy": 1,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": 8.050476187943584e-05
+      },
+      "part": {
+        "n": 9,
+        "base_accuracy": 1,
+        "accuracy": 1,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": -0.00018390407570189346
+      },
+      "group6": {
+        "n": 9,
+        "base_accuracy": 1,
+        "accuracy": 1,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": -0.00025294680664147664
+      },
+      "defect": {
+        "n": 9,
+        "base_accuracy": 1,
+        "accuracy": 1,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": -0.00387274352989927
+      },
+      "visibility": {
+        "n": 9,
+        "base_accuracy": 0.6666666666666666,
+        "accuracy": 0.6666666666666666,
+        "prediction_change_rate": 0,
+        "improved": 0,
+        "degraded": 0,
+        "entropy_delta": -0.005165666946924021
+      }
+    },
+    "not_visible": {
+      "part_scope": {
+        "n": 43,
+        "base_accuracy": 0.8837209302325582,
+        "accuracy": 0.9302325581395349,
+        "prediction_change_rate": 0.046511627906976744,
+        "improved": 2,
+        "degraded": 0,
+        "entropy_delta": 0.023860523310526502
+      },
+      "part": {
+        "n": 43,
+        "base_accuracy": 0.7906976744186046,
+        "accuracy": 0.813953488372093,
+        "prediction_change_rate": 0.06976744186046512,
+        "improved": 2,
+        "degraded": 1,
+        "entropy_delta": 0.031168391981546573
+      },
+      "group6": {
+        "n": 43,
+        "base_accuracy": 0.7906976744186046,
+        "accuracy": 0.8372093023255814,
+        "prediction_change_rate": 0.046511627906976744,
+        "improved": 2,
+        "degraded": 0,
+        "entropy_delta": 0.0008709871413398211
+      },
+      "defect": {
+        "n": 43,
+        "base_accuracy": 0.7674418604651163,
+        "accuracy": 0.7906976744186046,
+        "prediction_change_rate": 0.046511627906976744,
+        "improved": 1,
+        "degraded": 0,
+        "entropy_delta": 0.0031621498805895335
+      },
+      "visibility": {
+        "n": 43,
+        "base_accuracy": 0.8837209302325582,
+        "accuracy": 0.8604651162790697,
+        "prediction_change_rate": 0.06976744186046512,
+        "improved": 1,
+        "degraded": 2,
+        "entropy_delta": 0.0272229817057535
+      }
+    }
+  }
+}

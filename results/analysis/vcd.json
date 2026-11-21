@@ -1,0 +1,1024 @@
+{
+  "official_metrics": {
+    "Original": {
+      "part_scope": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.91,
+        "macro_f1": 0.6271861471861471
+      },
+      "part": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.82,
+        "macro_f1": 0.7324988570140701
+      },
+      "group6": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.86,
+        "macro_f1": 0.8507764494405783
+      },
+      "group5": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.88,
+        "macro_f1": 0.8649429438104868
+      },
+      "defect": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.83,
+        "macro_f1": 0.6928899683632366
+      },
+      "visibility": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.86,
+        "macro_f1": 0.7923365024488619
+      },
+      "grounding": {
+        "n": 48,
+        "mean_iou": 0.3060828043117985,
+        "iou_at_0_5": 0.3541666666666667,
+        "pointing_accuracy": 0.4791666666666667
+      },
+      "efficiency": {
+        "n": 100,
+        "retention_ratio_pct": 100.0,
+        "prefill_ms": 383.60800966620445,
+        "e2e_ms": 1647.260071709752,
+        "peak_vram_gb": 8.324696576
+      }
+    },
+    "Control": {
+      "part_scope": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.91,
+        "macro_f1": 0.6271861471861471
+      },
+      "part": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.82,
+        "macro_f1": 0.74349885701407
+      },
+      "group6": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.86,
+        "macro_f1": 0.8507764494405783
+      },
+      "group5": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.88,
+        "macro_f1": 0.8649429438104868
+      },
+      "defect": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.83,
+        "macro_f1": 0.6928899683632366
+      },
+      "visibility": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.85,
+        "macro_f1": 0.7846508563899869
+      },
+      "grounding": {
+        "n": 48,
+        "mean_iou": 0.30363501332980186,
+        "iou_at_0_5": 0.3541666666666667,
+        "pointing_accuracy": 0.4791666666666667
+      },
+      "efficiency": {
+        "n": 100,
+        "retention_ratio_pct": 100.0,
+        "prefill_ms": 1643.1821696460247,
+        "e2e_ms": 3890.1251442730427,
+        "peak_vram_gb": 10.735153152
+      }
+    },
+    "Blur025": {
+      "part_scope": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.91,
+        "macro_f1": 0.6271861471861471
+      },
+      "part": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.81,
+        "macro_f1": 0.7221209212243695
+      },
+      "group6": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.86,
+        "macro_f1": 0.8507764494405783
+      },
+      "group5": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.88,
+        "macro_f1": 0.8649429438104868
+      },
+      "defect": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.83,
+        "macro_f1": 0.6928899683632366
+      },
+      "visibility": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.85,
+        "macro_f1": 0.7846001730317637
+      },
+      "grounding": {
+        "n": 48,
+        "mean_iou": 0.3146850537396138,
+        "iou_at_0_5": 0.375,
+        "pointing_accuracy": 0.5208333333333334
+      },
+      "efficiency": {
+        "n": 100,
+        "retention_ratio_pct": 100.0,
+        "prefill_ms": 1654.4764284044504,
+        "e2e_ms": 4172.680519521236,
+        "peak_vram_gb": 10.735153152
+      }
+    },
+    "Blur100": {
+      "part_scope": {
+        "n": 100,
+        "prediction_coverage": 0.99,
+        "accuracy": 0.91,
+        "macro_f1": 0.7282186948853615
+      },
+      "part": {
+        "n": 100,
+        "prediction_coverage": 0.99,
+        "accuracy": 0.8,
+        "macro_f1": 0.7423650793650793
+      },
+      "group6": {
+        "n": 100,
+        "prediction_coverage": 0.99,
+        "accuracy": 0.87,
+        "macro_f1": 0.8616748412144832
+      },
+      "group5": {
+        "n": 100,
+        "prediction_coverage": 0.99,
+        "accuracy": 0.88,
+        "macro_f1": 0.869151138716356
+      },
+      "defect": {
+        "n": 100,
+        "prediction_coverage": 0.99,
+        "accuracy": 0.82,
+        "macro_f1": 0.6837766389149789
+      },
+      "visibility": {
+        "n": 100,
+        "prediction_coverage": 0.99,
+        "accuracy": 0.83,
+        "macro_f1": 0.807366198380064
+      },
+      "grounding": {
+        "n": 48,
+        "mean_iou": 0.30335396128551656,
+        "iou_at_0_5": 0.375,
+        "pointing_accuracy": 0.4791666666666667
+      },
+      "efficiency": {
+        "n": 100,
+        "retention_ratio_pct": 100.0,
+        "prefill_ms": 1444.3905837833881,
+        "e2e_ms": 3093.4297423809767,
+        "peak_vram_gb": 10.735409152
+      }
+    },
+    "Noise025": {
+      "part_scope": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.91,
+        "macro_f1": 0.6271861471861471
+      },
+      "part": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.82,
+        "macro_f1": 0.7385018736053219
+      },
+      "group6": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.86,
+        "macro_f1": 0.8507764494405783
+      },
+      "group5": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.88,
+        "macro_f1": 0.8649429438104868
+      },
+      "defect": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.83,
+        "macro_f1": 0.6928899683632366
+      },
+      "visibility": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.85,
+        "macro_f1": 0.7846508563899869
+      },
+      "grounding": {
+        "n": 48,
+        "mean_iou": 0.33559463480734364,
+        "iou_at_0_5": 0.3958333333333333,
+        "pointing_accuracy": 0.5416666666666666
+      },
+      "efficiency": {
+        "n": 100,
+        "retention_ratio_pct": 100.0,
+        "prefill_ms": 1645.824247971177,
+        "e2e_ms": 4348.168160766363,
+        "peak_vram_gb": 10.735409152
+      }
+    },
+    "Noise100": {
+      "part_scope": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.92,
+        "macro_f1": 0.7628396143733568
+      },
+      "part": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.82,
+        "macro_f1": 0.7593795292829775
+      },
+      "group6": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.87,
+        "macro_f1": 0.8581680121262587
+      },
+      "group5": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.88,
+        "macro_f1": 0.8649429438104868
+      },
+      "defect": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.84,
+        "macro_f1": 0.6983096026574288
+      },
+      "visibility": {
+        "n": 100,
+        "prediction_coverage": 1.0,
+        "accuracy": 0.84,
+        "macro_f1": 0.7847361561283462
+      },
+      "grounding": {
+        "n": 48,
+        "mean_iou": 0.30650126507080866,
+        "iou_at_0_5": 0.3541666666666667,
+        "pointing_accuracy": 0.5
+      },
+      "efficiency": {
+        "n": 100,
+        "retention_ratio_pct": 100.0,
+        "prefill_ms": 1649.4737137109041,
+        "e2e_ms": 4334.353348240256,
+        "peak_vram_gb": 10.735409152
+      }
+    }
+  },
+  "subgroup_analysis": {
+    "Blur025": {
+      "all": {
+        "part_scope": {
+          "n": 100,
+          "base_accuracy": 0.91,
+          "accuracy": 0.91,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "part": {
+          "n": 100,
+          "base_accuracy": 0.82,
+          "accuracy": 0.81,
+          "gain_pp": -0.9999999999999898,
+          "improved": 0,
+          "degraded": 1
+        },
+        "group6": {
+          "n": 100,
+          "base_accuracy": 0.86,
+          "accuracy": 0.86,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "defect": {
+          "n": 100,
+          "base_accuracy": 0.83,
+          "accuracy": 0.83,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "visibility": {
+          "n": 100,
+          "base_accuracy": 0.85,
+          "accuracy": 0.85,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        }
+      },
+      "localized": {
+        "part_scope": {
+          "n": 48,
+          "base_accuracy": 0.9166666666666666,
+          "accuracy": 0.9166666666666666,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "part": {
+          "n": 48,
+          "base_accuracy": 0.8125,
+          "accuracy": 0.8125,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "group6": {
+          "n": 48,
+          "base_accuracy": 0.8958333333333334,
+          "accuracy": 0.8958333333333334,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "defect": {
+          "n": 48,
+          "base_accuracy": 0.8541666666666666,
+          "accuracy": 0.8541666666666666,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "visibility": {
+          "n": 48,
+          "base_accuracy": 0.875,
+          "accuracy": 0.875,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        }
+      },
+      "diffuse": {
+        "part_scope": {
+          "n": 9,
+          "base_accuracy": 1,
+          "accuracy": 1,
+          "gain_pp": 0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "part": {
+          "n": 9,
+          "base_accuracy": 1,
+          "accuracy": 1,
+          "gain_pp": 0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "group6": {
+          "n": 9,
+          "base_accuracy": 1,
+          "accuracy": 1,
+          "gain_pp": 0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "defect": {
+          "n": 9,
+          "base_accuracy": 1,
+          "accuracy": 1,
+          "gain_pp": 0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "visibility": {
+          "n": 9,
+          "base_accuracy": 0.6666666666666666,
+          "accuracy": 0.6666666666666666,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        }
+      },
+      "not_visible": {
+        "part_scope": {
+          "n": 43,
+          "base_accuracy": 0.8837209302325582,
+          "accuracy": 0.8837209302325582,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "part": {
+          "n": 43,
+          "base_accuracy": 0.7906976744186046,
+          "accuracy": 0.7674418604651163,
+          "gain_pp": -2.3255813953488302,
+          "improved": 0,
+          "degraded": 1
+        },
+        "group6": {
+          "n": 43,
+          "base_accuracy": 0.7906976744186046,
+          "accuracy": 0.7906976744186046,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "defect": {
+          "n": 43,
+          "base_accuracy": 0.7674418604651163,
+          "accuracy": 0.7674418604651163,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "visibility": {
+          "n": 43,
+          "base_accuracy": 0.8604651162790697,
+          "accuracy": 0.8604651162790697,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        }
+      }
+    },
+    "Blur100": {
+      "all": {
+        "part_scope": {
+          "n": 100,
+          "base_accuracy": 0.91,
+          "accuracy": 0.91,
+          "gain_pp": 0.0,
+          "improved": 1,
+          "degraded": 1
+        },
+        "part": {
+          "n": 100,
+          "base_accuracy": 0.82,
+          "accuracy": 0.8,
+          "gain_pp": -1.9999999999999907,
+          "improved": 2,
+          "degraded": 4
+        },
+        "group6": {
+          "n": 100,
+          "base_accuracy": 0.86,
+          "accuracy": 0.87,
+          "gain_pp": 1.0000000000000009,
+          "improved": 1,
+          "degraded": 0
+        },
+        "defect": {
+          "n": 100,
+          "base_accuracy": 0.83,
+          "accuracy": 0.82,
+          "gain_pp": -1.0000000000000009,
+          "improved": 1,
+          "degraded": 2
+        },
+        "visibility": {
+          "n": 100,
+          "base_accuracy": 0.85,
+          "accuracy": 0.83,
+          "gain_pp": -2.0000000000000018,
+          "improved": 1,
+          "degraded": 3
+        }
+      },
+      "localized": {
+        "part_scope": {
+          "n": 48,
+          "base_accuracy": 0.9166666666666666,
+          "accuracy": 0.8958333333333334,
+          "gain_pp": -2.083333333333326,
+          "improved": 0,
+          "degraded": 1
+        },
+        "part": {
+          "n": 48,
+          "base_accuracy": 0.8125,
+          "accuracy": 0.7708333333333334,
+          "gain_pp": -4.1666666666666625,
+          "improved": 0,
+          "degraded": 2
+        },
+        "group6": {
+          "n": 48,
+          "base_accuracy": 0.8958333333333334,
+          "accuracy": 0.9166666666666666,
+          "gain_pp": 2.083333333333326,
+          "improved": 1,
+          "degraded": 0
+        },
+        "defect": {
+          "n": 48,
+          "base_accuracy": 0.8541666666666666,
+          "accuracy": 0.8333333333333334,
+          "gain_pp": -2.083333333333326,
+          "improved": 1,
+          "degraded": 2
+        },
+        "visibility": {
+          "n": 48,
+          "base_accuracy": 0.875,
+          "accuracy": 0.875,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        }
+      },
+      "diffuse": {
+        "part_scope": {
+          "n": 9,
+          "base_accuracy": 1,
+          "accuracy": 1,
+          "gain_pp": 0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "part": {
+          "n": 9,
+          "base_accuracy": 1,
+          "accuracy": 1,
+          "gain_pp": 0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "group6": {
+          "n": 9,
+          "base_accuracy": 1,
+          "accuracy": 1,
+          "gain_pp": 0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "defect": {
+          "n": 9,
+          "base_accuracy": 1,
+          "accuracy": 1,
+          "gain_pp": 0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "visibility": {
+          "n": 9,
+          "base_accuracy": 0.6666666666666666,
+          "accuracy": 0.7777777777777778,
+          "gain_pp": 11.111111111111116,
+          "improved": 1,
+          "degraded": 0
+        }
+      },
+      "not_visible": {
+        "part_scope": {
+          "n": 43,
+          "base_accuracy": 0.8837209302325582,
+          "accuracy": 0.9069767441860465,
+          "gain_pp": 2.3255813953488302,
+          "improved": 1,
+          "degraded": 0
+        },
+        "part": {
+          "n": 43,
+          "base_accuracy": 0.7906976744186046,
+          "accuracy": 0.7906976744186046,
+          "gain_pp": 0.0,
+          "improved": 2,
+          "degraded": 2
+        },
+        "group6": {
+          "n": 43,
+          "base_accuracy": 0.7906976744186046,
+          "accuracy": 0.7906976744186046,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "defect": {
+          "n": 43,
+          "base_accuracy": 0.7674418604651163,
+          "accuracy": 0.7674418604651163,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "visibility": {
+          "n": 43,
+          "base_accuracy": 0.8604651162790697,
+          "accuracy": 0.7906976744186046,
+          "gain_pp": -6.976744186046513,
+          "improved": 0,
+          "degraded": 3
+        }
+      }
+    },
+    "Noise025": {
+      "all": {
+        "part_scope": {
+          "n": 100,
+          "base_accuracy": 0.91,
+          "accuracy": 0.91,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "part": {
+          "n": 100,
+          "base_accuracy": 0.82,
+          "accuracy": 0.82,
+          "gain_pp": 0.0,
+          "improved": 1,
+          "degraded": 1
+        },
+        "group6": {
+          "n": 100,
+          "base_accuracy": 0.86,
+          "accuracy": 0.86,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "defect": {
+          "n": 100,
+          "base_accuracy": 0.83,
+          "accuracy": 0.83,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "visibility": {
+          "n": 100,
+          "base_accuracy": 0.85,
+          "accuracy": 0.85,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        }
+      },
+      "localized": {
+        "part_scope": {
+          "n": 48,
+          "base_accuracy": 0.9166666666666666,
+          "accuracy": 0.9166666666666666,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "part": {
+          "n": 48,
+          "base_accuracy": 0.8125,
+          "accuracy": 0.8125,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "group6": {
+          "n": 48,
+          "base_accuracy": 0.8958333333333334,
+          "accuracy": 0.8958333333333334,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "defect": {
+          "n": 48,
+          "base_accuracy": 0.8541666666666666,
+          "accuracy": 0.8541666666666666,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "visibility": {
+          "n": 48,
+          "base_accuracy": 0.875,
+          "accuracy": 0.875,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        }
+      },
+      "diffuse": {
+        "part_scope": {
+          "n": 9,
+          "base_accuracy": 1,
+          "accuracy": 1,
+          "gain_pp": 0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "part": {
+          "n": 9,
+          "base_accuracy": 1,
+          "accuracy": 1,
+          "gain_pp": 0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "group6": {
+          "n": 9,
+          "base_accuracy": 1,
+          "accuracy": 1,
+          "gain_pp": 0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "defect": {
+          "n": 9,
+          "base_accuracy": 1,
+          "accuracy": 1,
+          "gain_pp": 0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "visibility": {
+          "n": 9,
+          "base_accuracy": 0.6666666666666666,
+          "accuracy": 0.6666666666666666,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        }
+      },
+      "not_visible": {
+        "part_scope": {
+          "n": 43,
+          "base_accuracy": 0.8837209302325582,
+          "accuracy": 0.8837209302325582,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "part": {
+          "n": 43,
+          "base_accuracy": 0.7906976744186046,
+          "accuracy": 0.7906976744186046,
+          "gain_pp": 0.0,
+          "improved": 1,
+          "degraded": 1
+        },
+        "group6": {
+          "n": 43,
+          "base_accuracy": 0.7906976744186046,
+          "accuracy": 0.7906976744186046,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "defect": {
+          "n": 43,
+          "base_accuracy": 0.7674418604651163,
+          "accuracy": 0.7674418604651163,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "visibility": {
+          "n": 43,
+          "base_accuracy": 0.8604651162790697,
+          "accuracy": 0.8604651162790697,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        }
+      }
+    },
+    "Noise100": {
+      "all": {
+        "part_scope": {
+          "n": 100,
+          "base_accuracy": 0.91,
+          "accuracy": 0.92,
+          "gain_pp": 1.0000000000000009,
+          "improved": 1,
+          "degraded": 0
+        },
+        "part": {
+          "n": 100,
+          "base_accuracy": 0.82,
+          "accuracy": 0.82,
+          "gain_pp": 0.0,
+          "improved": 2,
+          "degraded": 2
+        },
+        "group6": {
+          "n": 100,
+          "base_accuracy": 0.86,
+          "accuracy": 0.87,
+          "gain_pp": 1.0000000000000009,
+          "improved": 1,
+          "degraded": 0
+        },
+        "defect": {
+          "n": 100,
+          "base_accuracy": 0.83,
+          "accuracy": 0.84,
+          "gain_pp": 1.0000000000000009,
+          "improved": 1,
+          "degraded": 0
+        },
+        "visibility": {
+          "n": 100,
+          "base_accuracy": 0.85,
+          "accuracy": 0.84,
+          "gain_pp": -1.0000000000000009,
+          "improved": 0,
+          "degraded": 1
+        }
+      },
+      "localized": {
+        "part_scope": {
+          "n": 48,
+          "base_accuracy": 0.9166666666666666,
+          "accuracy": 0.9166666666666666,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "part": {
+          "n": 48,
+          "base_accuracy": 0.8125,
+          "accuracy": 0.7916666666666666,
+          "gain_pp": -2.083333333333337,
+          "improved": 0,
+          "degraded": 1
+        },
+        "group6": {
+          "n": 48,
+          "base_accuracy": 0.8958333333333334,
+          "accuracy": 0.9166666666666666,
+          "gain_pp": 2.083333333333326,
+          "improved": 1,
+          "degraded": 0
+        },
+        "defect": {
+          "n": 48,
+          "base_accuracy": 0.8541666666666666,
+          "accuracy": 0.875,
+          "gain_pp": 2.083333333333337,
+          "improved": 1,
+          "degraded": 0
+        },
+        "visibility": {
+          "n": 48,
+          "base_accuracy": 0.875,
+          "accuracy": 0.8541666666666666,
+          "gain_pp": -2.083333333333337,
+          "improved": 0,
+          "degraded": 1
+        }
+      },
+      "diffuse": {
+        "part_scope": {
+          "n": 9,
+          "base_accuracy": 1,
+          "accuracy": 1,
+          "gain_pp": 0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "part": {
+          "n": 9,
+          "base_accuracy": 1,
+          "accuracy": 1,
+          "gain_pp": 0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "group6": {
+          "n": 9,
+          "base_accuracy": 1,
+          "accuracy": 1,
+          "gain_pp": 0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "defect": {
+          "n": 9,
+          "base_accuracy": 1,
+          "accuracy": 1,
+          "gain_pp": 0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "visibility": {
+          "n": 9,
+          "base_accuracy": 0.6666666666666666,
+          "accuracy": 0.6666666666666666,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        }
+      },
+      "not_visible": {
+        "part_scope": {
+          "n": 43,
+          "base_accuracy": 0.8837209302325582,
+          "accuracy": 0.9069767441860465,
+          "gain_pp": 2.3255813953488302,
+          "improved": 1,
+          "degraded": 0
+        },
+        "part": {
+          "n": 43,
+          "base_accuracy": 0.7906976744186046,
+          "accuracy": 0.813953488372093,
+          "gain_pp": 2.3255813953488413,
+          "improved": 2,
+          "degraded": 1
+        },
+        "group6": {
+          "n": 43,
+          "base_accuracy": 0.7906976744186046,
+          "accuracy": 0.7906976744186046,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "defect": {
+          "n": 43,
+          "base_accuracy": 0.7674418604651163,
+          "accuracy": 0.7674418604651163,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        },
+        "visibility": {
+          "n": 43,
+          "base_accuracy": 0.8604651162790697,
+          "accuracy": 0.8604651162790697,
+          "gain_pp": 0.0,
+          "improved": 0,
+          "degraded": 0
+        }
+      }
+    }
+  },
+  "oracle": {
+    "part_scope": {
+      "baseline_accuracy": 0.91,
+      "oracle_accuracy": 0.92,
+      "gain_pp": 1.0,
+      "recovered": 1
+    },
+    "part": {
+      "baseline_accuracy": 0.82,
+      "oracle_accuracy": 0.84,
+      "gain_pp": 2.0,
+      "recovered": 2
+    },
+    "group6": {
+      "baseline_accuracy": 0.86,
+      "oracle_accuracy": 0.87,
+      "gain_pp": 1.0,
+      "recovered": 1
+    },
+    "defect": {
+      "baseline_accuracy": 0.83,
+      "oracle_accuracy": 0.84,
+      "gain_pp": 1.0,
+      "recovered": 1
+    },
+    "visibility": {
+      "baseline_accuracy": 0.85,
+      "oracle_accuracy": 0.86,
+      "gain_pp": 1.0,
+      "recovered": 1
+    }
+  }
+}
