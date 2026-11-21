@@ -1,0 +1,19 @@
+{
+  "populations": {
+    "validation": {
+      "records": 100,
+      "images": 209,
+      "missing_images": 0
+    },
+    "test": {
+      "records": 185,
+      "images": 335,
+      "missing_images": 0
+    }
+  },
+  "export_script": "scripts/export_eval_data.py",
+  "export_script_sha256": "5f6f0e0eaa4d424f3ff650615f0a3fce7ba1469cd469be1227213fab06925b76",
+  "historical_dataset_revisions": null,
+  "revision_status": "Historical revisions not recorded by exporter; current Hub revisions are not proof of historical provenance",
+  "byte_identical_regeneration_verified": false
+}

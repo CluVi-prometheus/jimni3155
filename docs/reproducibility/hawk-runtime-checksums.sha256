@@ -1,0 +1,3 @@
+# Scope: two patched Transformers source files, not entire runtime
+5f2ed3702008df1379f4f4c00fdbc00450ca54479e2b3dc9f1d742c5f4674ff7  transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py
+d41edd728b20578a49a47b6e393b458b68af26235d246d796a5c056eab306483  transformers/generation/utils.py

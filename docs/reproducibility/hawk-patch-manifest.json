@@ -1,0 +1,15 @@
+{
+  "transformers_version": "4.52.0",
+  "files_before_or_current": {
+    "modeling_qwen2_5_vl.py": "820feb130918d50c9cfad2a3853dc0cffa760da698be7416603ecd242f648ba6",
+    "generation/utils.py": "9456d3984643f9347b6772aead6392c239702eccbb5872ad0e3f52b492594ba5"
+  },
+  "files_after": {
+    "modeling_qwen2_5_vl.py": "5f2ed3702008df1379f4f4c00fdbc00450ca54479e2b3dc9f1d742c5f4674ff7",
+    "generation/utils.py": "d41edd728b20578a49a47b6e393b458b68af26235d246d796a5c056eab306483"
+  },
+  "statuses": {
+    "modeling_qwen2_5_vl.py": "patched",
+    "generation/utils.py": "patched-v3"
+  }
+}
