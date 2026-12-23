@@ -1,0 +1,29 @@
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cluvi-modeling"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.8",
+    "transformers>=4.51",
+    "datasets>=3.0",
+    "accelerate>=1.0",
+    "peft>=0.15",
+    "bitsandbytes>=0.45",
+    "qwen-vl-utils>=0.0.10",
+    "Pillow>=10",
+    "PyYAML>=6",
+    "scikit-learn>=1.4",
+]
+
+[project.scripts]
+cluvi-predict = "cluvi.inference.predict:main"
+cluvi-train = "cluvi.training.train:main"
+cluvi-evaluate = "cluvi.evaluation.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

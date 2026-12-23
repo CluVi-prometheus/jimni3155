@@ -1,0 +1,59 @@
+{
+  "resolution_vote3": {
+    "n": 100,
+    "selection_counts": {
+      "qlora_hawk100_validation": 97,
+      "qlora_resolution50_validation": 3
+    },
+    "consensus_score": {
+      "n": 100,
+      "mean": 14.81,
+      "min": 11,
+      "max": 15,
+      "median": 15.0
+    }
+  },
+  "resolution_vote4": {
+    "n": 100,
+    "selection_counts": {
+      "qlora_hawk100_validation": 97,
+      "qlora_resolution75_validation": 3
+    },
+    "consensus_score": {
+      "n": 100,
+      "mean": 19.69,
+      "min": 12,
+      "max": 20,
+      "median": 20.0
+    }
+  },
+  "hawk_vote3": {
+    "n": 100,
+    "selection_counts": {
+      "qlora_hawk100_validation": 99,
+      "qlora_hawk75_validation": 1
+    },
+    "consensus_score": {
+      "n": 100,
+      "mean": 14.94,
+      "min": 11,
+      "max": 15,
+      "median": 15.0
+    }
+  },
+  "combined_vote5": {
+    "n": 100,
+    "selection_counts": {
+      "qlora_hawk100_validation": 97,
+      "qlora_hawk75_validation": 1,
+      "qlora_hawk50_validation": 2
+    },
+    "consensus_score": {
+      "n": 100,
+      "mean": 24.72,
+      "min": 17,
+      "max": 25,
+      "median": 25.0
+    }
+  }
+}

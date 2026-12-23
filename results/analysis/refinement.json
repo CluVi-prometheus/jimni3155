@@ -1,0 +1,288 @@
+{
+  "Full": {
+    "part_scope": {
+      "macro_f1": 0.6271861471861471,
+      "accuracy": 0.91
+    },
+    "part": {
+      "macro_f1": 0.6884248676056204,
+      "accuracy": 0.82
+    },
+    "group6": {
+      "macro_f1": 0.8507764494405783,
+      "accuracy": 0.86
+    },
+    "defect": {
+      "macro_f1": 0.6351491376663001,
+      "accuracy": 0.83
+    },
+    "visibility": {
+      "macro_f1": 0.7846508563899869,
+      "accuracy": 0.85
+    }
+  },
+  "HAWK75": {
+    "part_scope": {
+      "macro_f1": 0.6271861471861471,
+      "accuracy": 0.91
+    },
+    "part": {
+      "macro_f1": 0.681656530641205,
+      "accuracy": 0.82
+    },
+    "group6": {
+      "macro_f1": 0.8645953103182628,
+      "accuracy": 0.87
+    },
+    "defect": {
+      "macro_f1": 0.671459969738748,
+      "accuracy": 0.84
+    },
+    "visibility": {
+      "macro_f1": 0.7917686318131256,
+      "accuracy": 0.86
+    }
+  },
+  "HAWK50": {
+    "part_scope": {
+      "macro_f1": 0.6271861471861471,
+      "accuracy": 0.91
+    },
+    "part": {
+      "macro_f1": 0.6714713454560197,
+      "accuracy": 0.82
+    },
+    "group6": {
+      "macro_f1": 0.8645953103182628,
+      "accuracy": 0.87
+    },
+    "defect": {
+      "macro_f1": 0.671459969738748,
+      "accuracy": 0.84
+    },
+    "visibility": {
+      "macro_f1": 0.7994729907773386,
+      "accuracy": 0.87
+    }
+  },
+  "HAWK25": {
+    "part_scope": {
+      "macro_f1": 0.7769105691056911,
+      "accuracy": 0.92
+    },
+    "part": {
+      "macro_f1": 0.6779082909759648,
+      "accuracy": 0.82
+    },
+    "group6": {
+      "macro_f1": 0.8750106806007428,
+      "accuracy": 0.87
+    },
+    "defect": {
+      "macro_f1": 0.6331209314904966,
+      "accuracy": 0.82
+    },
+    "visibility": {
+      "macro_f1": 0.7923365024488619,
+      "accuracy": 0.86
+    }
+  },
+  "Res75": {
+    "part_scope": {
+      "macro_f1": 0.5236159504452187,
+      "accuracy": 0.91
+    },
+    "part": {
+      "macro_f1": 0.6470759488892665,
+      "accuracy": 0.83
+    },
+    "group6": {
+      "macro_f1": 0.8460963674007153,
+      "accuracy": 0.86
+    },
+    "defect": {
+      "macro_f1": 0.671459969738748,
+      "accuracy": 0.84
+    },
+    "visibility": {
+      "macro_f1": 0.7783489207777063,
+      "accuracy": 0.85
+    }
+  },
+  "Res50": {
+    "part_scope": {
+      "macro_f1": 0.5236159504452187,
+      "accuracy": 0.91
+    },
+    "part": {
+      "macro_f1": 0.624990563010777,
+      "accuracy": 0.81
+    },
+    "group6": {
+      "macro_f1": 0.8460963674007153,
+      "accuracy": 0.86
+    },
+    "defect": {
+      "macro_f1": 0.671459969738748,
+      "accuracy": 0.84
+    },
+    "visibility": {
+      "macro_f1": 0.7922630082808059,
+      "accuracy": 0.86
+    }
+  },
+  "Res25": {
+    "part_scope": {
+      "macro_f1": 0.6271861471861471,
+      "accuracy": 0.91
+    },
+    "part": {
+      "macro_f1": 0.6245100338986169,
+      "accuracy": 0.82
+    },
+    "group6": {
+      "macro_f1": 0.8322775065230307,
+      "accuracy": 0.85
+    },
+    "defect": {
+      "macro_f1": 0.6576448756032878,
+      "accuracy": 0.82
+    },
+    "visibility": {
+      "macro_f1": 0.7658249158249157,
+      "accuracy": 0.84
+    }
+  },
+  "High150": {
+    "part_scope": {
+      "macro_f1": 0.6271861471861471,
+      "accuracy": 0.91
+    },
+    "part": {
+      "macro_f1": 0.7121280525833152,
+      "accuracy": 0.84
+    },
+    "group6": {
+      "macro_f1": 0.8507764494405783,
+      "accuracy": 0.86
+    },
+    "defect": {
+      "macro_f1": 0.7062425784344002,
+      "accuracy": 0.84
+    },
+    "visibility": {
+      "macro_f1": 0.7455971733019257,
+      "accuracy": 0.82
+    }
+  },
+  "High200": {
+    "part_scope": {
+      "macro_f1": 0.6271861471861471,
+      "accuracy": 0.91
+    },
+    "part": {
+      "macro_f1": 0.6653510701854176,
+      "accuracy": 0.8
+    },
+    "group6": {
+      "macro_f1": 0.8322775065230307,
+      "accuracy": 0.85
+    },
+    "defect": {
+      "macro_f1": 0.6617668405948179,
+      "accuracy": 0.83
+    },
+    "visibility": {
+      "macro_f1": 0.7788240889364485,
+      "accuracy": 0.85
+    }
+  },
+  "ResVote3": {
+    "part_scope": {
+      "macro_f1": 0.6271861471861471,
+      "accuracy": 0.91
+    },
+    "part": {
+      "macro_f1": 0.6782396824204352,
+      "accuracy": 0.82
+    },
+    "group6": {
+      "macro_f1": 0.8322775065230307,
+      "accuracy": 0.85
+    },
+    "defect": {
+      "macro_f1": 0.6617668405948179,
+      "accuracy": 0.83
+    },
+    "visibility": {
+      "macro_f1": 0.7788240889364485,
+      "accuracy": 0.85
+    }
+  },
+  "ResVote4": {
+    "part_scope": {
+      "macro_f1": 0.6271861471861471,
+      "accuracy": 0.91
+    },
+    "part": {
+      "macro_f1": 0.6782396824204352,
+      "accuracy": 0.82
+    },
+    "group6": {
+      "macro_f1": 0.8322775065230307,
+      "accuracy": 0.85
+    },
+    "defect": {
+      "macro_f1": 0.6617668405948179,
+      "accuracy": 0.83
+    },
+    "visibility": {
+      "macro_f1": 0.7788240889364485,
+      "accuracy": 0.85
+    }
+  },
+  "HAWKVote3": {
+    "part_scope": {
+      "macro_f1": 0.6271861471861471,
+      "accuracy": 0.91
+    },
+    "part": {
+      "macro_f1": 0.681656530641205,
+      "accuracy": 0.82
+    },
+    "group6": {
+      "macro_f1": 0.8645953103182628,
+      "accuracy": 0.87
+    },
+    "defect": {
+      "macro_f1": 0.671459969738748,
+      "accuracy": 0.84
+    },
+    "visibility": {
+      "macro_f1": 0.7917686318131256,
+      "accuracy": 0.86
+    }
+  },
+  "CombinedVote5": {
+    "part_scope": {
+      "macro_f1": 0.6271861471861471,
+      "accuracy": 0.91
+    },
+    "part": {
+      "macro_f1": 0.6714713454560197,
+      "accuracy": 0.82
+    },
+    "group6": {
+      "macro_f1": 0.8645953103182628,
+      "accuracy": 0.87
+    },
+    "defect": {
+      "macro_f1": 0.671459969738748,
+      "accuracy": 0.84
+    },
+    "visibility": {
+      "macro_f1": 0.7994729907773386,
+      "accuracy": 0.87
+    }
+  }
+}

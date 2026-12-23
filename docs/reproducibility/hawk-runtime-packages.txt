@@ -1,0 +1,14 @@
+# Observed runtime overlays; not a pip requirements file
+cluvi-hawk-deps: datasets==3.6.0
+cluvi-hawk-deps: dill==0.3.8
+cluvi-hawk-deps: fsspec==2025.3.0
+cluvi-hawk-deps: multiprocess==0.70.16
+hawk-runtime: huggingface-hub==0.31.4
+hawk-runtime: iniconfig==2.0.0
+hawk-runtime: packaging==24.2
+hawk-runtime: pluggy==1.5.0
+hawk-runtime: pytest==8.3.5
+hawk-runtime: qwen-vl-utils==0.0.11
+hawk-runtime: ruff==0.11.10
+hawk-runtime: tokenizers==0.21.1
+hawk-runtime: transformers==4.52.0

@@ -1,0 +1,113 @@
+{
+  "HAWK Oracle": {
+    "part_scope": {
+      "n": 100,
+      "full_accuracy": 0.91,
+      "oracle_accuracy": 0.93,
+      "recovered": 2,
+      "all_wrong": 7
+    },
+    "part": {
+      "n": 100,
+      "full_accuracy": 0.82,
+      "oracle_accuracy": 0.85,
+      "recovered": 3,
+      "all_wrong": 15
+    },
+    "group6": {
+      "n": 100,
+      "full_accuracy": 0.86,
+      "oracle_accuracy": 0.88,
+      "recovered": 2,
+      "all_wrong": 12
+    },
+    "defect": {
+      "n": 100,
+      "full_accuracy": 0.83,
+      "oracle_accuracy": 0.84,
+      "recovered": 1,
+      "all_wrong": 16
+    },
+    "visibility": {
+      "n": 100,
+      "full_accuracy": 0.85,
+      "oracle_accuracy": 0.88,
+      "recovered": 3,
+      "all_wrong": 12
+    }
+  },
+  "Resolution Oracle": {
+    "part_scope": {
+      "n": 100,
+      "full_accuracy": 0.91,
+      "oracle_accuracy": 0.91,
+      "recovered": 0,
+      "all_wrong": 9
+    },
+    "part": {
+      "n": 100,
+      "full_accuracy": 0.82,
+      "oracle_accuracy": 0.84,
+      "recovered": 2,
+      "all_wrong": 16
+    },
+    "group6": {
+      "n": 100,
+      "full_accuracy": 0.86,
+      "oracle_accuracy": 0.87,
+      "recovered": 1,
+      "all_wrong": 13
+    },
+    "defect": {
+      "n": 100,
+      "full_accuracy": 0.83,
+      "oracle_accuracy": 0.84,
+      "recovered": 1,
+      "all_wrong": 16
+    },
+    "visibility": {
+      "n": 100,
+      "full_accuracy": 0.85,
+      "oracle_accuracy": 0.87,
+      "recovered": 2,
+      "all_wrong": 13
+    }
+  },
+  "Combined Oracle": {
+    "part_scope": {
+      "n": 100,
+      "full_accuracy": 0.91,
+      "oracle_accuracy": 0.93,
+      "recovered": 2,
+      "all_wrong": 7
+    },
+    "part": {
+      "n": 100,
+      "full_accuracy": 0.82,
+      "oracle_accuracy": 0.86,
+      "recovered": 4,
+      "all_wrong": 14
+    },
+    "group6": {
+      "n": 100,
+      "full_accuracy": 0.86,
+      "oracle_accuracy": 0.88,
+      "recovered": 2,
+      "all_wrong": 12
+    },
+    "defect": {
+      "n": 100,
+      "full_accuracy": 0.83,
+      "oracle_accuracy": 0.84,
+      "recovered": 1,
+      "all_wrong": 16
+    },
+    "visibility": {
+      "n": 100,
+      "full_accuracy": 0.85,
+      "oracle_accuracy": 0.88,
+      "recovered": 3,
+      "all_wrong": 12
+    }
+  }
+}

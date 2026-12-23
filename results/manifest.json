@@ -1,0 +1,1130 @@
+[
+  {
+    "public": "configs/inference/highres150.yaml",
+    "sha256": "481c6d0c3f10ce99747bde6095ad8fbb73fe2cb7f200092f681cbc1b6b14a875",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/configs/highres150.yaml",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "configs/inference/highres200.yaml",
+    "sha256": "367624775529d0b8e141b528cfdbd64f714956e7a373ce4c4a280022e7a8cf09",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/configs/highres200.yaml",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "configs/optimization/resolution25.yaml",
+    "sha256": "f220d3e65c7fce28a11cf28406b2cc0b6a1d41277200186aa7c316d7439e8546",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/configs/resolution25.yaml",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "configs/optimization/resolution50.yaml",
+    "sha256": "c4a6b46d3c238a1015eac6c54d9cef77e5f937da8b6c1db4fe0c8b8d0fb6542a",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/configs/resolution50.yaml",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "configs/optimization/resolution75.yaml",
+    "sha256": "18510f2a4b47ec898a4bf32f9fc734dcdbbbba7635f154671ee8dbc3e0011033",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/configs/resolution75.yaml",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/b0_test.json",
+    "sha256": "464f8cc202e130c790e1bef075514821e997d71cd62e8b11840206c9ab6e691d",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/b0_test.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/b0_validation.json",
+    "sha256": "3ed21f969042b8ffafe6bfab6d5f8378f6b83031d8850c86a07021d44acf3afb",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/b0_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_blur_heavy_validation.json",
+    "sha256": "172b303aabb4966c32d62aa748c0f50c5f114a8c1b4bf047b158417f94ed975a",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_blur_heavy_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_blur_light_validation.json",
+    "sha256": "6d618b6e0f3d4eb1705781ac420a1d758302d910f5fbfe28e02fca42387d5467",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_blur_light_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_e1_validation.json",
+    "sha256": "8ff6f9cde15d6a1e8e1992176c9eb69688eb5ecbba36dee7b330ac347b18d222",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_e1_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_e2_validation.json",
+    "sha256": "dfbb993005f77ed7b8e533a976b3330a0ef5856bbc3e76fb6f2da4b879dcf2a2",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_e2_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_e3_test.json",
+    "sha256": "9e7fc9873279533adb5e110d3ad4739c9cea6a39069c68d4210fe19811eb403d",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_e3_test.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_e3_validation.json",
+    "sha256": "4f31460115f911e6222eed05805a08d4ea8363d3f4cc7eb24f6badafbc32ba56",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_e3_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_hawk100_validation.json",
+    "sha256": "964c70e7ac8a2a1c345ae180db3ff85b4c8351fe3a49d2457748e1e07ac93781",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_hawk100_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_hawk25_validation.json",
+    "sha256": "cb61f086024072e30de8c0dc81449d5e0ecae77a041c2f62a0ea01ff9cc5bc13",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_hawk25_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_hawk50_validation.json",
+    "sha256": "429f5628cf0cf8e08020abe7a2fd12699350bcaedb87e6babe285c30554325c4",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_hawk50_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_hawk75_validation.json",
+    "sha256": "f69b2e0589f4dc933848598db74c1fbfba17900d03929315156347b33e558a4f",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_hawk75_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_highres150_validation.json",
+    "sha256": "b85037b77fc934f1b82477142467d68b27fbb9bc56cc31698b345bcf70817a07",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_highres150_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_highres200_validation.json",
+    "sha256": "16ea479e713ec0021342e566ffc64052089380d05e4be1826911ea203db23654",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_highres200_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_noise_heavy_validation.json",
+    "sha256": "4b2bdc6e84d93c7f5414a94f40c31dbfb26655d757190e9794c6ad299486e44f",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_noise_heavy_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_noise_light_validation.json",
+    "sha256": "1802e59b229301d41f9a5c02428834d3d5dfaeb12c0ad3deca17539b9fff5547",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_noise_light_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_original_validation.json",
+    "sha256": "e07b25ca595fa579be5c675f6c1adf36ae8a9105be6a205cf85343f123e3e400",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_original_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_random25_s42_validation.json",
+    "sha256": "a45531e03261aa084d47e61d1011c5c81d9fc00cfe93f5e77302c6dbe0ffc78b",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random25_s42_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_random25_s43_validation.json",
+    "sha256": "b39adad64ad51704cf5bbdfddd0b18c7f336b2d7596b3f0b6a5ac7248ab6f626",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random25_s43_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_random25_s44_validation.json",
+    "sha256": "be5fade139aa0314a678dfccee927292c280ab9c26a4739e145024c58bf3f144",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random25_s44_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_random50_s42_validation.json",
+    "sha256": "5d89367e40c1e36ce2652aee10a904e1ddbc738a2f577c56c64d5020db50ac2a",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random50_s42_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_random50_s43_validation.json",
+    "sha256": "7a08385a26e1d54b70ba452ccbca0f4162d9aa0915e02b8d4faa6564b88fd58c",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random50_s43_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_random50_s44_validation.json",
+    "sha256": "eb333d15238a721bd28f6f82a8e5599e01a773fcfece7c0d6f4bba8ea98b2645",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random50_s44_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_random75_s42_validation.json",
+    "sha256": "c1e9147824215b84079c4e80e04ca7e6d53ca8b8c5ee3875acf2fad96ca3d0a6",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random75_s42_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_random75_s43_validation.json",
+    "sha256": "c4cfdade8f0dbb001e09c0e4899906c7c5d79a7a471edf47581e67cf52af891c",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random75_s43_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_random75_s44_validation.json",
+    "sha256": "2ca3fd02122caa597175b4223d78f7f64ad8ae02aa1c5d4f53c6a4d3cb4702a6",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random75_s44_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_resolution25_validation.json",
+    "sha256": "e79d6709d27e81dc207d9015360ca552479f59913e005376415b9f0f2d80caa0",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_resolution25_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_resolution50_validation.json",
+    "sha256": "51ba8eddfe19c46588fe4b798e549ed223d6aeb90f8d17cf4d1997da568f10c7",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_resolution50_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_resolution75_validation.json",
+    "sha256": "2253608bd3dca55be1cdb898667a19e2244fab678ba80785757bb9e2148b67b5",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_resolution75_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_vcd_blur025_validation.json",
+    "sha256": "84999304a148394b9bb40f1f5b33843f46aa52c0d0b10520a84e500371a0fb65",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_vcd_blur025_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_vcd_blur100_validation.json",
+    "sha256": "dd68cc08f38338d4af25775f039cad0b2a88f614504ba06c26fa4e60440ab01e",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_vcd_blur100_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_vcd_control_validation.json",
+    "sha256": "2e56986a0735443e090fd661740b26aa25561c66275b345d7a4636f1188c2486",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_vcd_control_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_vcd_noise025_validation.json",
+    "sha256": "b786191e088f67497608cad71eefb3799863f087ff41963646b80eb23150cf87",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_vcd_noise025_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/evaluation/qlora_vcd_noise100_validation.json",
+    "sha256": "5a7df6aaf79e0e37a074d44990337f128e1d4efaf1a1f2fb442ab03e49bbcf3f",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_vcd_noise100_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/analysis/candidate.json",
+    "sha256": "b91b68554dd9dc052770e9793a052e05f30b956acfe5ce90c4b04375a20c951c",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/analysis/candidate.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/analysis/confidence.json",
+    "sha256": "2cd4f6f0e7a223265f99d6894d51cde6eccbd99363e5f14c3761f5d050b98092",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/analysis/confidence.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/analysis/oracle.json",
+    "sha256": "8ea090e7e760389c0bad5cc00b7286c24597370c9b205cfc3975f52d49207ded",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/analysis/oracle.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/analysis/perturbation.json",
+    "sha256": "c1befbc548470f76547b97112c015e349ecdb1476c86107e0eb83e47c112d9a1",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/analysis/perturbation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/analysis/refinement.json",
+    "sha256": "6591d647beb14ff388925bfe2a00b6d2e9a4c14643a8efc8c4114974d797d05d",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/analysis/refinement.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/analysis/risk_coverage.json",
+    "sha256": "08cf850c1b10cc489d635cca755c317c873ac751d12e75020095750837cfd6b8",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/analysis/risk_coverage.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/analysis/vcd.json",
+    "sha256": "38253045d3f788a7513455625bb240b8370fa8bf2d40290cfce32028d4d3dc97",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/analysis/vcd.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/analysis/training/qlora-v11-retry_epoch-1-summary.json",
+    "sha256": "9a5ea1f8a86b128160eeedd8a5e23de6c189b3ba7b05ae0aba4849422b3814fa",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11-retry/epoch-1-summary.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/analysis/training/qlora-v11-retry_epoch-2-summary.json",
+    "sha256": "cfb936fc4b2b06c2bd8454e9324f236bb4d475d62dc0500ab026b8b1e5f94562",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11-retry/epoch-2-summary.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/analysis/training/qlora-v11-retry_epoch-3-summary.json",
+    "sha256": "951742a3142d0778b847932af312ed71c415b065d169b809b39804aa3a9771c2",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11-retry/epoch-3-summary.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "results/analysis/training/qlora-v11-retry-smoke_epoch-1-summary.json",
+    "sha256": "44e4c290e083cf3c8584a4ef5695494efceaf059d67153e22c26bb6fc51cabbb",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11-retry-smoke/epoch-1-summary.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Byte-identical copy of original artifact"
+  },
+  {
+    "public": "docs/reproducibility/hawk-patch-manifest.json",
+    "sha256": "f922a58e3655b83c4ddd2af7b3dcab00118e9f855720f6aeda2ef4c3ed41f233",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": ".runtime/hawk/hawk-patch-manifest.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Copy JSON manifest; symlink target resolved locally, absolute target omitted"
+  },
+  {
+    "public": "docs/reproducibility/hawk-runtime-packages.txt",
+    "sha256": "18af063626084129d939b4438a1807ae09f19d6b948dcc27ea0f2f2d70bff80d",
+    "sources": [
+      {
+        "kind": "description",
+        "description": "external HAWK .runtime/python distribution metadata",
+        "path": null
+      },
+      {
+        "kind": "description",
+        "description": ".runtime/hawk-deps distribution metadata",
+        "path": null
+      }
+    ],
+    "processing": "Read installed distribution metadata; omit absolute paths"
+  },
+  {
+    "public": "docs/reproducibility/hawk-runtime-checksums.sha256",
+    "sha256": "047e57245f54383b9c03f2cb141fb4d3df19f145ea6e19a715d0e2375f54e575",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": ".runtime/hawk/transformers",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "SHA256 of the two files named in patch manifest"
+  },
+  {
+    "public": "docs/reproducibility/eval-cache-provenance.json",
+    "sha256": "bf4778ef9a57a06b103ffc03fb20e664a3e679f808ae316553e9ceb2df8d5638",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "data/eval_cache/validation/records.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "data/eval_cache/test/records.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "scripts/export_eval_data.py",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Count records and referenced images; omit identifiers, records, paths and image content"
+  },
+  {
+    "public": "results/analysis/training/qlora-v11-retry_step_loss.csv",
+    "sha256": "674cb4cc21e25a3dd01c140280bc006f29a6ff38ef006f35e62d9e6fc7fdd3f7",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11-retry/loss.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Whitelist step, epoch, stage, loss; remove sample identifiers; per-update loss, not dataset mean"
+  },
+  {
+    "public": "results/analysis/training/qlora-v11-retry_loss_summary.json",
+    "sha256": "639b94df70987c5c128fbcc990c30e8c0dc538207bb08e23876fb92c09ba402a",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11-retry/loss.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Aggregate successful update losses"
+  },
+  {
+    "public": "results/analysis/training/qlora-v11-retry_run_metadata.json",
+    "sha256": "377ae9a07053b47f163f9822ef97181233bb4fab309f1299cd3294e5f840dcd3",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11-retry/run_config.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/logs/qlora_v11_retry_3epoch.log",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Remove identifiers/output path; retain recorded config hashes; parameter counts from log"
+  },
+  {
+    "public": "results/analysis/training/qlora-v11-retry_oom_summary.json",
+    "sha256": "60a215f08fba09b1c4162652bf3c0f3c3e997a554d9333e0438cfd6aace4dc06",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11-retry/oom_skipped.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11-retry/epoch-1-summary.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11-retry/epoch-2-summary.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11-retry/epoch-3-summary.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Aggregate OOM events and retain recorded recovery counts; remove identifiers"
+  },
+  {
+    "public": "results/analysis/training/historical_runs_summary.json",
+    "sha256": "2c8445469f203e91a044853b4abdb8d9209244317de4a89732464f1b8525462d",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/lora-v11-smoke/run_config.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/lora-v11-smoke/loss.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11/run_config.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11/loss.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11-retry/run_config.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11-retry/loss.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11-retry-smoke/run_config.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11-retry-smoke/loss.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11-smoke/run_config.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11-smoke/loss.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11-smoke-failed-1795184654/run_config.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11-smoke-failed-1795184654/loss.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11-smoke-failed-1795184737/run_config.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/adapters/qlora-v11-smoke-failed-1795184737/loss.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Summarize recorded configuration and available losses; do not infer failure cause"
+  },
+  {
+    "public": "results/analysis/pruning_transitions.json",
+    "sha256": "cd1170b861e9dda55db5b880654d42d734dd7991221bd553cde077661475b05a",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "data/eval_cache/validation/records.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_hawk100_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_hawk75_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_hawk50_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_hawk25_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "CPU field correctness transitions using cached gold; no individual records exported"
+  },
+  {
+    "public": "results/analysis/optimization_comparison.json",
+    "sha256": "6427fb825afc18a5b8286f1c6a874eed92c70434e82e8b277e421230c9196d1c",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_hawk100_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_hawk100_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_hawk25_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_hawk25_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_hawk50_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_hawk50_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_hawk75_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_hawk75_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random25_s42_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_random25_s42_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random25_s43_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_random25_s43_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random25_s44_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_random25_s44_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random50_s42_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_random50_s42_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random50_s43_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_random50_s43_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random50_s44_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_random50_s44_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random75_s42_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_random75_s42_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random75_s43_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_random75_s43_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random75_s44_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_random75_s44_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_resolution25_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_resolution25_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_resolution50_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_resolution50_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_resolution75_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_resolution75_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_hawk100_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Copy official aggregate metrics and calculate retained tokens relative to Full total; validate exact sample sets"
+  },
+  {
+    "public": "results/analysis/random_seed_summary.json",
+    "sha256": "53c8f46befe58785b5822099b929f0f22953c07890c716338ea17f565311a457",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random25_s42_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random25_s43_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random25_s44_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random50_s42_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random50_s43_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random50_s44_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random75_s42_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random75_s43_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/eval/qlora_random75_s44_validation.json",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Mean and sample standard deviation across three seeds; official metric definitions"
+  },
+  {
+    "public": "results/analysis/voting_selection_summary.json",
+    "sha256": "dc1cae284a23aca4afb382db52db8b192a812cbfe66ec72d529c436ca4410b0f",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/resolution_vote3_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/resolution_vote4_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/hawk_vote3_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/combined_vote5_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "Count selected candidate runs and summarize consensus scores"
+  },
+  {
+    "public": "results/analysis/vcd_integrity_summary.json",
+    "sha256": "36ed7d26d4f8f796012ca25e90d2ee2d65cee4c73a4c20e0f34e9817483baed3",
+    "sources": [
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_original_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_vcd_control_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_vcd_blur025_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_vcd_blur100_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_vcd_noise025_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      },
+      {
+        "kind": "repository_path",
+        "path": "outputs/preds/qlora_vcd_noise100_validation.jsonl",
+        "description": "Repository-relative source; may be excluded from public Git checkout"
+      }
+    ],
+    "processing": "CPU integrity counts; raw strings compared but never exported"
+  }
+]
