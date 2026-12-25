@@ -125,7 +125,10 @@ The following commands were reviewed statically only. They illustrate the
 final settings with fresh directories. Both training YAMLs default to
 `adaptive_retry: false` and require the CLI override. The validation config's
 training section reflects prediction defaults. See [VIII](08_merger_adaptation.md)
-for V1.
+for V1. A zero exit code alone does not guarantee coverage. Each check
+requires a complete 2,643-update run in `merger_run_status.json` and verifies
+the loaded LoRA scope before prediction. V2 also checks the frozen V0 tensors.
+For an intentionally partial analysis, follow the exception in VIII.
 
 ```bash
 set -eu
@@ -133,9 +136,11 @@ export PYTHONPATH="$PWD/src"
 mkdir -p outputs/adapters
 work=$(mktemp -d outputs/adapters/merger.XXXXXXXX)
 cluvi-train --config configs/qlora_v11_merger_memory.yaml --adaptive-retry --output-dir "$work/adaptive"
+python scripts/check_merger_adapter.py --config configs/qlora_v11_merger_memory.yaml --adapter "$work/adaptive/final" --require-steps 2643 --reload
 bash scripts/download_adapter.sh "$work/v0"
 cfg=configs/qlora_v11_merger_progressive.yaml
 cluvi-train --config "$cfg" --adaptive-retry --v0-adapter "$work/v0" --output-dir "$work/v2"
+python scripts/check_merger_adapter.py --config "$cfg" --adapter "$work/v2/final" --v0-adapter "$work/v0" --require-steps 2643 --reload
 for run in adaptive v2; do
   eval_cfg=configs/qlora_v11.yaml
   if [ "$run" = v2 ]; then eval_cfg=$cfg; fi

@@ -34,17 +34,20 @@ Run from the repository root using the existing installed environment. Output
 directories must be new. The revised GPU commands below have only been reviewed statically.
 
 ```bash
+set -eu
 # CPU tests with torch and PEFT
 CUDA_VISIBLE_DEVICES="" PYTHONPATH=src python -m unittest tests.test_lora_targets tests.test_merger_checkpoint
 
 # Three optimizer updates on a small subset; do not continue if checks fail.
+mkdir -p outputs/adapters
 run=$(mktemp -d outputs/adapters/qlora-v11-merger-smoke.XXXXXXXX) || exit 1
 cluvi-train --config configs/qlora_v11_merger_smoke.yaml --limit 10 --max-steps 3 --output-dir "$run/adapter"
-python scripts/check_merger_adapter.py --config configs/qlora_v11_merger_smoke.yaml --adapter "$run/adapter/final" --reload
+python scripts/check_merger_adapter.py --config configs/qlora_v11_merger_smoke.yaml --adapter "$run/adapter/final" --require-steps 3 --reload
 cluvi-predict --config configs/qlora_v11_merger_smoke.yaml --split validation --adapter "$run/adapter/final" --limit 2 --out "$run/validation.jsonl"
 
 # Historical V1 settings with fresh output paths
 cluvi-train --config configs/qlora_v11_merger.yaml --output-dir "$run/v1"
+python scripts/check_merger_adapter.py --config configs/qlora_v11_merger.yaml --adapter "$run/v1/final" --require-steps 2643 --reload
 cluvi-predict --config configs/qlora_v11.yaml --split validation --adapter "$run/v1/final" --out "$run/v1.jsonl"
 cluvi-evaluate "$run/v1.jsonl" --config configs/qlora_v11.yaml --split validation --out "$run/v1.json"
 ```
@@ -58,7 +61,13 @@ The smoke subset is for implementation checks, not accuracy selection.
 A zero A gradient at initial B=0 is expected. Stop on missing, zero or
 non-finite B gradients; inspect the vision forward path rather than
 silently training the language adapters only. Full comparison requires all
-2643 expected updates; if retry fails, record the discrepancy.
+2,643 expected updates. Training can exit successfully after skipped rows.
+`--require-steps` checks the planned and completed counts and the completion
+flag in `merger_run_status.json` before reload. For deliberate analysis of
+an incomplete run such as historical V1, omit only `--require-steps 2643`,
+retain `--reload` and report the actual update count alongside its metrics.
+`--reload` checks the full PEFT target set and the four merger tensor values
+before prediction. A file-only check cannot detect extra injected modules.
 
 ## Results
 

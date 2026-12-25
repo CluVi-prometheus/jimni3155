@@ -17,8 +17,15 @@ def main():
     parser.add_argument("--adapter", required=True)
     parser.add_argument("--v0-adapter")
     parser.add_argument("--reload", action="store_true")
+    parser.add_argument("--require-steps", type=int,
+                        help="Require a completed merger run with this many planned updates")
     args = parser.parse_args()
     adapter = repo_path(args.adapter)
+    if args.require_steps is not None:
+        status = json.loads((adapter.parent / "merger_run_status.json").read_text())
+        if not (status["complete"] is True and
+                status["completed_steps"] == status["planned_steps"] == args.require_steps):
+            raise RuntimeError(f"Expected {args.require_steps} completed updates, got {status}")
     targets = json.loads((adapter.parent / "merger_targets.json").read_text())
     config = load_config(args.config)
     if targets["rank"] != config["training"]["lora_r"]:

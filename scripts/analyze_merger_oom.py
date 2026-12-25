@@ -15,6 +15,15 @@ def records(path):
         return [json.loads(line) for line in f if line.strip()]
 
 
+def historical_rows(rows, ids):
+    """Restore the recorded training subset in run_config order."""
+    index = {rid: i for i, rid in enumerate(rows["row_id"])}
+    missing = [rid for rid in ids if rid not in index]
+    if missing:
+        raise ValueError(f"Historical row_ids missing from training split: {missing}")
+    return rows.select([index[rid] for rid in ids])
+
+
 def summarize(rows):
     result = {"n": len(rows)}
     if rows:
@@ -54,9 +63,7 @@ def main():
         cfg = run["config"]
         processor = build_processor(cfg)
         collator = VisionCollator(processor, cfg["training"]["max_length"])
-        rows = selected_rows(load_data(cfg), "train", cfg)
-        if list(rows["row_id"]) != ids:
-            raise ValueError("Historical train rows differ")
+        rows = historical_rows(selected_rows(load_data(cfg), "train", cfg), ids)
         data = ComplaintDataset(rows, cfg["model"]["max_images"])
         with args.profile.open("x") as f:
             for i, rid in enumerate(ids):
