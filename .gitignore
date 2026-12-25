@@ -24,3 +24,7 @@ dist/
 /prepare_cluvi_qlora.py
 /file_list.txt
 /code_list.txt
+
+/logs/
+*.log
+/cluvi_merger_v1.patch

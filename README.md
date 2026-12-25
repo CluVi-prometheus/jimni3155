@@ -120,6 +120,14 @@ These findings are exploratory and require further validation.
 | 05 | [Hierarchical Candidate Scoring](experiments/05_hierarchical_candidate_scoring.md) |
 | 06 | [Visual Counterfactual Analysis](experiments/06_visual_counterfactual.md) |
 | 07 | [Visual Contrastive Decoding](experiments/07_visual_contrastive_decoding.md) |
+| 08 | [Vision-Language Merger Adaptation](experiments/08_merger_adaptation.md) |
+| 09 | [Adaptive Resolution Retry and Progressive Adaptation](experiments/09_merger_memory_progressive.md) |
+
+Merger experiments on CESAMARD Defect v4 are closed. V1 completed 2,147/2,643 updates.
+Adaptive Resolution Retry restored full coverage for V1-Adaptive and V2.
+On 100 validation rows, V1-Adaptive showed the best overall balance across classification
+and grounding. V2 stayed close to V0 with all 392 language adapter tensors unchanged.
+Training resolution and merger effects remain confounded. See the [run summaries](results/merger/).
 
 Aggregate evaluation and analysis outputs are available in [results/](results/).
 
