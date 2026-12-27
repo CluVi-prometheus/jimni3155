@@ -15,7 +15,7 @@ from ..core.coordinates import image_sizes, normalized_boxes
 from qwen_vl_utils import process_vision_info
 
 from ..core.common import dump_json, fingerprint, json_object, load_config, normalize_prediction
-from ..data.dataset import load_data, open_images, selected_rows
+from ..data.dataset import load_split, open_images
 from ..models.qwen25_vl import build_model, build_processor
 from ..prompts.builder import messages
 
@@ -70,6 +70,8 @@ def main():
     cfg = load_config(args.config)
     cache_dir = cache_root() / args.split
 
+    if args.cached_data and cfg["data"].get("explicit_splits"):
+        parser.error("Explicit splits require the configured dataset, not the CESAMARD cache")
     if args.cached_data:
         with (cache_dir / "records.jsonl").open() as reader:
             dataset = [
@@ -80,7 +82,7 @@ def main():
         if args.limit is not None:
             dataset = dataset[:args.limit]
     else:
-        dataset = selected_rows(load_data(cfg), args.split, cfg)
+        dataset = load_split(cfg, args.split)
         if args.limit is not None:
             dataset = dataset.select(range(min(args.limit, len(dataset))))
     model = build_model(cfg)
@@ -297,7 +299,7 @@ def main():
                 generation_scores,
             )
         torch.cuda.synchronize(model.device)
-        return {"row_id": row["row_id"], "defect_split": row["defect_split"],
+        return {"row_id": row["row_id"], "defect_split": row.get("defect_split", args.split),
                 "split": args.split, "prediction": pred, "raw": raw,
                 "box_issues": box_issues,
                 "image_count": len(images), "image_sizes": sizes, "json_valid": obj is not None, "visual_tokens_input": visual,
