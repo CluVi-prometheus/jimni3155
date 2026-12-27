@@ -58,12 +58,12 @@ def main():
     if args.profile:
         from cluvi.training.train import VisionCollator, ComplaintDataset
         from cluvi.training.memory import describe
-        from cluvi.data.dataset import load_data, selected_rows
+        from cluvi.data.dataset import load_split
         from cluvi.models.qwen25_vl import build_processor
         cfg = run["config"]
         processor = build_processor(cfg)
         collator = VisionCollator(processor, cfg["training"]["max_length"])
-        rows = historical_rows(selected_rows(load_data(cfg), "train", cfg), ids)
+        rows = historical_rows(load_split(cfg, "train"), ids)
         data = ComplaintDataset(rows, cfg["model"]["max_images"])
         with args.profile.open("x") as f:
             for i, rid in enumerate(ids):

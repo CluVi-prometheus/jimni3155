@@ -10,11 +10,13 @@ from qwen_vl_utils import process_vision_info
 from torch.utils.data import DataLoader, Dataset
 from transformers import get_linear_schedule_with_warmup
 
-from .memory import describe, chunked_loss, offload_hidden, retry_caps
-from .progressive import initialize_progressive, check_language, V0_SHA
+from .memory import (describe, chunked_loss, offload_hidden, retry_caps, guarded_update,
+                     smaller_batches)
+from .resume import restore_checkpoint, save_checkpoint
+from .progressive import initialize_continued, initialize_progressive, check_language, V0_SHA
 from ..core.paths import repo_path
 from ..core.common import dump_json, fingerprint, load_config
-from ..data.dataset import load_data, open_images, selected_rows
+from ..data.dataset import class_counts, load_split, open_images
 from ..models.qwen25_vl import build_model, build_processor
 from ..prompts.builder import messages, target, PROMPT
 from ..core.coordinates import image_sizes
@@ -48,15 +50,16 @@ class VisionCollator:
         msg = messages(row, images)
         prompt = self.processor.apply_chat_template(msg, tokenize=False, add_generation_prompt=True, add_vision_id=True)
         vision, _ = process_vision_info(msg)
-        encoded = self.processor(text=[prompt], images=vision, return_tensors="pt", **kwargs)
+        encoded = self.processor(text=[prompt], images=vision, return_tensors="pt", truncation=False, **kwargs)
         answer = target(row, image_sizes(encoded, self.processor))
         full = messages(row, images, answer)
         text = self.processor.apply_chat_template(full, tokenize=False, add_generation_prompt=False, add_vision_id=True)
-        batch = self.processor(text=[text], images=vision, return_tensors="pt", **kwargs)
+        batch = self.processor(text=[text], images=vision, return_tensors="pt", truncation=False, **kwargs)
         length = encoded["input_ids"].shape[1]
         ids = batch["input_ids"]
         if ids.shape[1] > self.max_length:
-            raise ValueError(f"row {row['row_id']} exceeds max_length; no truncation")
+            raise ValueError(f"row {row['row_id']} length={ids.shape[1]} prompt={length} "
+                             f"answer={ids.shape[1] - length} exceeds max_length={self.max_length}; no truncation")
         if not torch.equal(ids[:, :length], encoded["input_ids"]):
             raise ValueError("Prompt is not an exact prefix of supervised sequence")
         labels = ids.clone()
@@ -70,12 +73,24 @@ class VisionCollator:
         return batch
 
 
+def attach_adapters(model, tc):
+    # Default behavior matches the existing language-only QLoRA run.
+    language_targets, merger_targets = select_targets(model, tc.get("train_merger", False))
+    names = language_targets + list(merger_targets)
+    peft_cfg = LoraConfig(r=tc["lora_r"], lora_alpha=tc["lora_alpha"],
+                          lora_dropout=tc["lora_dropout"], bias="none",
+                          task_type="CAUSAL_LM", target_modules=names)
+    model = get_peft_model(model, peft_cfg)
+    return model, language_targets, merger_targets
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default="configs/base.yaml")
     parser.add_argument("--epochs", type=int)
     parser.add_argument("--max-steps", type=int, default=None)
     parser.add_argument("--output-dir")
+    parser.add_argument("--resume", action="store_true", help="Restore latest committed Amazon checkpoint")
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--row-ids", help="JSON array of train IDs for a paired smoke test")
     parser.add_argument("--offload-hidden", action=argparse.BooleanOptionalAction)
@@ -100,15 +115,32 @@ def main():
         tc["adaptive_retry"] = True
     if tc.get("v0_adapter") and not tc.get("train_merger"):
         parser.error("V2 requires train_merger")
+    if cfg["data"].get("explicit_splits") and not tc.get("initial_adapter"):
+        parser.error("Amazon continued training requires the initial adapter")
+    if tc.get("initial_adapter") and (tc.get("v0_adapter") or not tc.get("train_merger")):
+        parser.error("Continued training requires train_merger and excludes frozen V0 initialization")
     adaptive = tc.get("adaptive_retry", False)
     minimum = tc.get("retry_min_pixels", cfg["model"]["min_pixels"])
     if adaptive:
         retry_caps(cfg["model"]["max_pixels"], minimum, tc.get("retry_attempts", 3),
                    tc.get("retry_factor", 0.7))
     output = repo_path(tc["output_dir"])
-    output.mkdir(parents=True, exist_ok=False)
+    resumable = bool(tc.get("initial_adapter") and tc["epochs"] == 1
+                     and not args.row_ids and args.limit is None and tc["max_steps"] < 1)
+    if args.resume:
+        if not resumable or not output.is_dir():
+            parser.error("--resume needs an existing full single-epoch Amazon run")
+        status = output / "merger_run_status.json"
+        if status.exists() and json.loads(status.read_text())["complete"]:
+            parser.error("This run already completed")
+    else:
+        output.mkdir(parents=True, exist_ok=False)
+    if resumable:
+        import fcntl
+        lock = (output / ".training.lock").open("a")
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     processor = build_processor(cfg)
-    dataset = selected_rows(load_data(cfg), "train", cfg)
+    dataset = load_split(cfg, "train")
     if args.row_ids:
         ids = json.loads(repo_path(args.row_ids).read_text())
         index = {rid: i for i, rid in enumerate(dataset["row_id"])}
@@ -129,17 +161,20 @@ def main():
     else:
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
         model.enable_input_require_grads()
-    # Default behavior matches the existing language-only QLoRA run.
-    language_targets, merger_targets = select_targets(model, tc.get("train_merger", False))
+    model, language_targets, merger_targets = attach_adapters(model, tc)
     names = language_targets + list(merger_targets)
-    peft_cfg = LoraConfig(r=tc["lora_r"], lora_alpha=tc["lora_alpha"],
-                          lora_dropout=tc["lora_dropout"], bias="none",
-                          task_type="CAUSAL_LM", target_modules=names)
-    model = get_peft_model(model, peft_cfg)
     model.train()
     source = None
     if tc.get("v0_adapter"):
         source = initialize_progressive(model, language_targets, merger_targets, repo_path(tc["v0_adapter"]))
+    extra = {}
+    if cfg["data"].get("explicit_splits"):
+        extra["dataset_revision"] = cfg["data"]["revision"]
+        extra["class_counts"] = class_counts(dataset)
+    if tc.get("initial_adapter"):
+        extra["initial_adapter"] = initialize_continued(
+            model, language_targets, merger_targets, repo_path(tc["initial_adapter"]), tc["initial_sha256"])
+        print("Verified initial adapter:", extra["initial_adapter"], flush=True)
     model.print_trainable_parameters()
     merger_params = {}
     if merger_targets:
@@ -157,20 +192,21 @@ def main():
     max_steps = tc["max_steps"]
     total = min(planned, max_steps) if max_steps > 0 else planned
     scheduler = get_linear_schedule_with_warmup(optimizer, max(1, total // 20), total)
-    dump_json(output / "run_config.json", {"base_revision": getattr(model.config, "_commit_hash", None),
-                                           "dataset_fingerprint": getattr(dataset, "_fingerprint", None),
-                                           "allocator": os.getenv("PYTORCH_CUDA_ALLOC_CONF"),
-                                           "v0_sha256": V0_SHA if source else None,
-                                           "config": cfg, "config_hash": fingerprint(cfg),
-                                           "train_rows": len(dataset), "row_ids": list(dataset["row_id"]), "prompt_hash": fingerprint(PROMPT.read_text()), "planned_steps": total})
-    if merger_targets:
+    revision = cfg["model"].get("revision") or getattr(model.config, "_commit_hash", None)
+    identity = dict(**extra, base_revision=revision, dataset_fingerprint=getattr(dataset, "_fingerprint", None),
+                    allocator=os.getenv("PYTORCH_CUDA_ALLOC_CONF"), v0_sha256=V0_SHA if source else None,
+                    config=cfg, config_hash=fingerprint(cfg), train_rows=len(dataset),
+                    row_ids=list(dataset["row_id"]), prompt_hash=fingerprint(PROMPT.read_text()),
+                    planned_steps=total)
+    if not args.resume:
+        dump_json(output / "run_config.json", identity)
+    if merger_targets and not args.resume:
         dump_json(output / "merger_targets.json", {
             "targets": merger_targets,
             "rank": tc["lora_r"],
             "trainable_parameters": sum(p.numel() for p in merger_params.values()),
             "language_target_count": len(language_targets),
         })
-    import gc
     from collections import Counter
 
     if accumulation != 1 or tc["batch_size"] != 1:
@@ -187,6 +223,30 @@ def main():
     base = model.get_base_model()
     started = time.monotonic()
     seen, succeeded = set(), set()
+    progress = None
+    stop_requested = False
+    if resumable:
+        import signal
+
+        def request_stop(signum, frame):
+            nonlocal stop_requested
+            stop_requested = True
+
+        if args.resume:
+            progress = restore_checkpoint(output, model, optimizer, scheduler, identity,
+                                           language_targets, merger_targets)
+            step = len(progress["completed"])
+            succeeded.update(progress["completed"])
+            seen.update(progress["order"][:progress["cursor"]])
+            merger_update_checked = progress["merger_checked"]
+        else:
+            order = [identity["row_ids"][i] for i in loader.sampler]
+            progress = dict(epoch=1, order=order, cursor=0, completed=[], retry=[], failed=[],
+                            counts={}, merger_checked=False)
+        signal.signal(signal.SIGTERM, request_stop)
+        signal.signal(signal.SIGINT, request_stop)
+        (output / "training.pid").write_text(str(os.getpid()))
+    start_step = step
 
     def train_one(batch, event):
         event["phase"] = "transfer"
@@ -227,11 +287,24 @@ def main():
     log_file = output / "loss.jsonl"
     oom_file = output / "oom_skipped.jsonl"
 
-    with (log_file.open("x") as log, oom_file.open("x") as oom_log,
-          (output / "attempts.jsonl").open("x") as attempts):
+    mode = "a" if args.resume else "x"
+    with (log_file.open(mode) as log, oom_file.open(mode) as oom_log,
+          (output / "attempts.jsonl").open(mode) as attempts,
+          (output / "unrecovered.jsonl").open(mode) as failures):
+        if resumable and not args.resume:
+            save_checkpoint(output, model, optimizer, scheduler, identity, progress)
         for epoch in range(tc["epochs"]):
-            retry = []
-            counts = Counter()
+            retry = progress["retry"] if resumable else []
+            counts = Counter(progress["counts"]) if resumable else Counter()
+
+            def checkpoint_if_needed():
+                if not resumable:
+                    return
+                if stop_requested or step == total or (step and step % tc["save_steps"] == 0):
+                    progress.update(counts=dict(counts), merger_checked=merger_update_checked)
+                    save_checkpoint(output, model, optimizer, scheduler, identity, progress)
+                    if stop_requested:
+                        raise SystemExit("Stopped at a safe boundary. Use --resume to continue.")
 
             def update(batch, event):
                 nonlocal merger_update_checked
@@ -269,36 +342,31 @@ def main():
                 scheduler.step()
                 return value
 
+            last_oom = {}
+
             def process(batch, stage, original=None, number=0, cap=None):
-                nonlocal step
+                nonlocal last_oom
                 row_id = batch["row_id"]
                 seen.add(row_id)
                 details = describe(batch, processor)
                 event = dict(epoch=epoch + 1, row_id=row_id, stage=stage, retry=number,
                              max_pixels=cap or cfg["model"]["max_pixels"],
                              original=original or details, **details)
-                optimizer.zero_grad(set_to_none=True)
                 torch.cuda.reset_peak_memory_stats()
                 event["start_allocated"] = torch.cuda.memory_allocated()
                 event["start_reserved"] = torch.cuda.memory_reserved()
-                try:
-                    value = update(batch, event)
-                except torch.cuda.OutOfMemoryError:
-                    record_attempt(event, "oom")
-                    oom_log.write(json.dumps({**event, "event": "oom"}) + "\n")
-                    oom_log.flush()
-                    print(f"[OOM] {stage} row={row_id} phase={event['phase']}", flush=True)
-                    optimizer.zero_grad(set_to_none=True)
-                    if event["phase"] == "optimizer":
-                        raise RuntimeError("Optimizer OOM: possible partial update, aborting") from None
-                else:
+                value = guarded_update(update, batch, event, optimizer)
+                if value is not None:
                     record_attempt(event, "success")
-                    optimizer.zero_grad(set_to_none=True)
                     succeeded.add(row_id)
                     return log_success(value, stage, row_id)
-                # Exit the exception handler before freeing traceback-owned tensors.
-                gc.collect()
-                torch.cuda.empty_cache()
+                last_oom = {k: event[k] for k in ("phase", "error", "max_pixels")}
+                record_attempt(event, "oom")
+                oom_log.write(json.dumps({**event, "event": "oom"}) + "\n")
+                oom_log.flush()
+                print(f"[OOM] {stage} row={row_id} phase={event['phase']}", flush=True)
+                if event["fatal"]:
+                    raise RuntimeError(f"Possible partial optimizer update, aborting: {event['error']}")
                 counts[stage + "_oom"] += 1
                 return False
 
@@ -314,7 +382,7 @@ def main():
                     "stage": stage,
                     "loss": value,
                     "progress_pct": round(100 * step / total, 2),
-                    "eta_seconds": int((time.monotonic() - started) * (total - step) / step),
+                    "eta_seconds": int((time.monotonic() - started) * (total - step) / (step - start_step)),
                     "oom_attempts_epoch": counts["main_oom"] + counts["retry_oom"],
                 }
 
@@ -324,54 +392,68 @@ def main():
                 if step % tc["logging_steps"] == 0:
                     print(record, flush=True)
 
-                if step % tc["save_steps"] == 0:
+                if resumable:
+                    progress["completed"].append(row_id)
+                elif step % tc["save_steps"] == 0:
                     model.save_pretrained(
                         output / f"checkpoint-{step}"
                     )
 
                 return True
 
-            for batch in loader:
+            if resumable:
+                remaining = progress["order"][progress["cursor"]:]
+                batches = (collator([loader.dataset[row_index[rid]]]) for rid in remaining)
+            else:
+                batches = loader
+            for batch in batches:
+                row_id = batch["row_id"]
+                if not process(batch, "main"):
+                    retry.append((row_id, describe(batch, processor), last_oom))
+                if resumable:
+                    progress["cursor"] += 1
+                checkpoint_if_needed()
                 if step >= total:
                     break
 
-                row_id = batch["row_id"]
-
-                if not process(batch, "main"):
-                    retry.append((row_id, describe(batch, processor)))
-
             if retry and step < total:
-                print(
-                    f"[RETRY] Epoch {epoch + 1}: {len(retry)} samples",
-                    flush=True,
-                )
+                print(f"[RETRY] Epoch {epoch + 1}: {len(retry)} samples", flush=True)
 
-                for row_id, original in retry:
-                    if step >= total:
-                        break
-
-                    if adaptive:
-                        gc.collect()
-                        torch.cuda.empty_cache()
-                    item = loader.dataset[row_index[row_id]]
-                    counts["retried"] += 1
-                    if not adaptive:
-                        process(collator([item]), "retry", original, 1)
-                        continue
+            while retry and step < total:
+                row_id, original, main_oom = retry[0]
+                item = loader.dataset[row_index[row_id]]
+                counts["retried"] += 1
+                skipped = []
+                last = original
+                attempted = 0
+                if not adaptive:
+                    recovered = process(collator([item]), "retry", original, 1)
+                else:
                     largest = max(w * h for w, h in original["processed_wh"])
                     caps = retry_caps(max(minimum, min(largest, cfg["model"]["max_pixels"])),
                                       minimum, tc.get("retry_attempts", 3), tc.get("retry_factor", 0.7))
-                    previous = original["visual_tokens"]
-                    for number, cap in enumerate(caps, 1):
-                        smaller = collator([item], pixels={"min_pixels": minimum, "max_pixels": cap})
-                        info = describe(smaller, processor)
-                        if info["image_count"] != original["image_count"]:
-                            raise RuntimeError("Adaptive retry changed image count")
-                        if info["visual_tokens"] >= previous:
-                            continue
-                        previous = info["visual_tokens"]
-                        if process(smaller, "retry", original, number, cap):
+                    if tc.get("initial_adapter") and (not caps or caps[-1] != minimum):
+                        caps.append(minimum)
+                    recovered = False
+                    for cap, smaller, last in smaller_batches(
+                            item, original, caps, minimum, collator, processor, skipped):
+                        attempted += 1
+                        if process(smaller, "retry", original, attempted, cap):
+                            recovered = True
                             break
+                if not recovered:
+                    detail = dict(epoch=epoch + 1, row_id=row_id, original=original, last=last,
+                                  reason="no smaller grid" if adaptive and not attempted else "CUDA OOM",
+                                  retries=attempted if adaptive else 1, skipped=skipped,
+                                  budgets=caps if adaptive else [], minimum=minimum,
+                                  last_oom=last_oom if attempted or not adaptive else main_oom)
+                    failures.write(json.dumps(detail) + "\n")
+                    failures.flush()
+                    print("[UNRECOVERED]", detail, flush=True)
+                    if resumable:
+                        progress["failed"].append(row_id)
+                retry.pop(0)
+                checkpoint_if_needed()
 
             summary = {
                 "epoch": epoch + 1,
@@ -382,8 +464,8 @@ def main():
                 "recovered": counts["retry_success"],
                 "retry_failed": counts["retried"] - counts["retry_success"],
                 "retry_oom_attempts": counts["retry_oom"],
-                "retry_unattempted": len(retry) - counts["retried"],
-                "missing": len(retry) - counts["retry_success"],
+                "retry_unattempted": len(retry),
+                "missing": counts["main_oom"] - counts["retry_success"],
                 "total_steps": step,
             }
 
@@ -426,6 +508,8 @@ def main():
             "planned_steps": total, "completed_steps": step, "complete": step == total,
         })
         if step != total:
+            if tc.get("initial_adapter"):
+                raise RuntimeError(f"Incomplete Amazon training ({step}/{total}), see unrecovered.jsonl")
             print(f"WARNING: incomplete experiment ({step}/{total} updates)", flush=True)
     print(f"Saved adapter to {output / 'final'}")
 

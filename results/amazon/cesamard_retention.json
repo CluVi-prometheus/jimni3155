@@ -1,0 +1,54 @@
+{
+  "split": "validation",
+  "overall": {
+    "part_scope": {
+      "n": 100,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.9,
+      "macro_f1": 0.6052016985138003
+    },
+    "part": {
+      "n": 100,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.75,
+      "macro_f1": 0.6585966169604613
+    },
+    "group6": {
+      "n": 100,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.87,
+      "macro_f1": 0.8405916576648284
+    },
+    "group5": {
+      "n": 100,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.89,
+      "macro_f1": 0.8437915742793791
+    },
+    "defect": {
+      "n": 100,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.87,
+      "macro_f1": 0.7240967432354992
+    },
+    "visibility": {
+      "n": 100,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.83,
+      "macro_f1": 0.7672684458398744
+    },
+    "grounding": {
+      "n": 48,
+      "mean_iou": 0.35411361939677544,
+      "iou_at_0_5": 0.4375,
+      "pointing_accuracy": 0.5625
+    },
+    "efficiency": {
+      "n": 100,
+      "retention_ratio_pct": 100.0,
+      "prefill_ms": 607.576072041411,
+      "e2e_ms": 1565.4153529903851,
+      "peak_vram_gb": 8.325908992
+    }
+  }
+}

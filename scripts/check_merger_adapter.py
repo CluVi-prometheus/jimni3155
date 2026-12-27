@@ -11,6 +11,14 @@ from cluvi.training.lora_targets import select_targets, verify_adapter_scope
 from cluvi.training.merger_checkpoint import verify_merger_checkpoint
 
 
+def check_coverage(directory, steps):
+    coverage = json.loads((directory / "coverage.json").read_text())
+    expected = dict(planned_steps=steps, completed_steps=steps, unique_success=steps,
+                    missing_updates=0, unique_never_succeeded=0, unattempted=0)
+    if any(coverage.get(k) != v for k, v in expected.items()):
+        raise RuntimeError(f"Incomplete training coverage: {coverage}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", required=True)
@@ -19,13 +27,18 @@ def main():
     parser.add_argument("--reload", action="store_true")
     parser.add_argument("--require-steps", type=int,
                         help="Require a completed merger run with this many planned updates")
+    parser.add_argument("--require-coverage", action="store_true")
     args = parser.parse_args()
+    if args.require_coverage and not args.require_steps:
+        parser.error("--require-coverage needs --require-steps")
     adapter = repo_path(args.adapter)
     if args.require_steps is not None:
         status = json.loads((adapter.parent / "merger_run_status.json").read_text())
         if not (status["complete"] is True and
                 status["completed_steps"] == status["planned_steps"] == args.require_steps):
             raise RuntimeError(f"Expected {args.require_steps} completed updates, got {status}")
+    if args.require_coverage:
+        check_coverage(adapter.parent, args.require_steps)
     targets = json.loads((adapter.parent / "merger_targets.json").read_text())
     config = load_config(args.config)
     if targets["rank"] != config["training"]["lora_r"]:

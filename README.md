@@ -122,12 +122,37 @@ These findings are exploratory and require further validation.
 | 07 | [Visual Contrastive Decoding](experiments/07_visual_contrastive_decoding.md) |
 | 08 | [Vision-Language Merger Adaptation](experiments/08_merger_adaptation.md) |
 | 09 | [Adaptive Resolution Retry and Progressive Adaptation](experiments/09_merger_memory_progressive.md) |
+| 10 | [Amazon continued fine-tuning](experiments/10_amazon_continued.md) |
+| 11 | [Amazon Stage 2](experiments/11_amazon_stage2.md) |
+| 12 | [Amazon Stage 3 and CESAMARD retention](experiments/12_amazon_stage3.md) |
 
 Merger experiments on CESAMARD Defect v4 are closed. V1 completed 2,147/2,643 updates.
 Adaptive Resolution Retry restored full coverage for V1-Adaptive and V2.
 On 100 validation rows, V1-Adaptive showed the best overall balance across classification
 and grounding. V2 stayed close to V0 with all 392 language adapter tensors unchanged.
 Training resolution and merger effects remain confounded. See the [run summaries](results/merger/).
+
+## Amazon Stage 3
+
+The final [Amazon adapter](https://huggingface.co/CluVi-prometheus/cluvi-qwen2.5-vl-7b-amazon/tree/3c2bdb24185fe27cd006df8f8c1ae4b9d0f94a5e) is private.
+Revision `3c2bdb24185fe27cd006df8f8c1ae4b9d0f94a5e` contains the unmerged language and visual merger LoRA.
+From the repository root on a new server, run `bash scripts/setup.sh` once if no environment exists.
+
+```bash
+source .venv/bin/activate
+hf auth login
+bash scripts/download_amazon_adapter.sh
+```
+
+An authorized `HF_TOKEN` supplied by a secret manager also works in place of interactive login.
+The script verifies both files and refuses existing destinations. The default is
+`outputs/releases/amazon-stage3`. Pass a fresh directory as the first argument to change it.
+See [validation reproduction](experiments/12_amazon_stage3.md#reproduction)
+and [Amazon validation results](results/amazon/comparison.json).
+
+[CESAMARD validation](results/amazon/cesamard_retention.json) showed lower Macro-F1
+on five of six classification fields and improved grounding across all three metrics
+relative to V1-Adaptive. Amazon Human Test remains unused for final system evaluation.
 
 Aggregate evaluation and analysis outputs are available in [results/](results/).
 

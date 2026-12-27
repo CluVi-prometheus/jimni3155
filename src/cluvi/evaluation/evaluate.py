@@ -8,8 +8,7 @@ from statistics import mean, median
 from sklearn.metrics import accuracy_score, f1_score
 
 from ..core.common import load_config, dump_json
-from ..data.dataset import selected_rows
-from datasets import load_dataset
+from ..data.dataset import load_split
 
 FIELDS = ("part_scope", "part", "group6", "group5", "defect", "visibility")
 
@@ -63,13 +62,13 @@ def grounding(row, pred, image_count=None):
     return max(iou(a,b) for b in matches), any(b[0]<=x<=b[2] and b[1]<=y<=b[3] for b in matches)
 
 
-def score(predictions, dataset, split):
+def score(predictions, dataset, split, *, report_sure=False):
     by_id = {str(p["row_id"]): p for p in predictions}
     if len(by_id) != len(predictions) or set(by_id) != {str(i) for i in dataset["row_id"]}:
         raise ValueError("Prediction IDs must exactly match the selected split, with no duplicates")
-    def subset(rows):
+    def classification(rows, fields):
         report = {}
-        for field in FIELDS:
+        for field in fields:
             y, p = [], []
             for row in rows:
                 g = gold(row, field, split)
@@ -83,6 +82,10 @@ def score(predictions, dataset, split):
             report[field] = {"n": len(y), "prediction_coverage": coverage/len(y) if y else None,
                              "accuracy": float(accuracy_score(y,p)) if y and coverage else None,
                              "macro_f1": float(f1_score(y,p,labels=sorted(set(y)),average="macro",zero_division=0)) if y and coverage else None}
+        return report
+
+    def subset(rows):
+        report = classification(rows, FIELDS)
         points = []
         for row in rows:
             if split == "test" and row["defect_split"] != "test":
@@ -106,6 +109,9 @@ def score(predictions, dataset, split):
         return report
     rows = list(dataset)
     result = {"split": split, "overall": subset(rows)}
+    if report_sure:
+        sure = [r for r in rows if r["claude_unsure"] is False]
+        result["claude_sure"] = classification(sure, ("group6", "group5", "defect"))
     if split == "test":
         for name in ("test", "test_blind"):
             result[name] = subset([r for r in rows if r["defect_split"] == name])
@@ -120,11 +126,14 @@ def main():
     parser.add_argument("--out")
     args = parser.parse_args()
     cfg = load_config(args.config)
-    ds = load_dataset(cfg["data"]["id"], "text_only", split=cfg["data"]["split"])
-    ds = selected_rows(ds, args.split, cfg)
+    ds = load_split(cfg, args.split, text_only=True)
     with open(repo_path(args.predictions), encoding="utf-8") as f:
         preds = [json.loads(line) for line in f if line.strip()]
-    report = score(preds, ds, args.split)
+    explicit = cfg["data"].get("explicit_splits", False)
+    report = score(preds, ds, args.split, report_sure=explicit)
+    if explicit:
+        report["dataset_revision"] = cfg["data"]["revision"]
+        report["model_revision"] = cfg["model"]["revision"]
     if args.out:
         dump_json(args.out, report)
     print(json.dumps(report, ensure_ascii=False, indent=2))
