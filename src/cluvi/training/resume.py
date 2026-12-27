@@ -2,9 +2,12 @@
 import hashlib
 import json
 import os
+import pickle
 import random
+import re
 import shutil
 import tempfile
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -48,12 +51,20 @@ def validate_progress(progress, ids, step):
         raise ValueError("Checkpoint has missing, duplicated or out-of-order progress")
 
 
+def checkpoint_entries(root):
+    for path in root.glob("checkpoint-*"):
+        match = re.fullmatch(r"checkpoint-([0-9]+)(?:-g([0-9]+))?", path.name)
+        if match:
+            yield int(match[1]), int(match[2] or 0), path
+
+
 def save_checkpoint(root, model, optimizer, scheduler, identity, progress):
     step = len(progress["completed"])
     validate_progress(progress, identity["row_ids"], step)
-    dest = root / f"checkpoint-{step}"
-    if dest.exists():
-        raise FileExistsError(dest)
+    # Reserve names even for incomplete or corrupt generations.
+    generation = 1 + max((g for n, g, _ in checkpoint_entries(root) if n == step), default=-1)
+    suffix = f"-g{generation}" if generation else ""
+    dest = root / f"checkpoint-{step}{suffix}"
     temp = Path(tempfile.mkdtemp(prefix=f".saving-{step}-", dir=root))
     rng = capture_rng()
     model.save_pretrained(temp)
@@ -70,32 +81,47 @@ def save_checkpoint(root, model, optimizer, scheduler, identity, progress):
     print(f"Committed {dest}", flush=True)
 
 
-def latest_checkpoint(root):
-    candidates = [p for p in root.glob("checkpoint-*") if p.name[11:].isdigit()
-                  and (p / "manifest.json").is_file()]
-    if not candidates:
-        raise ValueError("No committed checkpoint")
-    return max(candidates, key=lambda p: int(p.name[11:]))
-
-
-def restore_checkpoint(root, model, optimizer, scheduler, identity, language, merger):
-    path = latest_checkpoint(root)
+def read_checkpoint(path, step):
     hashes = json.loads((path / "manifest.json").read_text())
-    if any(not (path / n).is_file() or digest(path / n) != hashes.get(n) for n in FILES):
-        raise ValueError(f"Incomplete or corrupt checkpoint: {path}")
+    if not isinstance(hashes, dict) or any(
+            not (path / n).is_file() or digest(path / n) != hashes.get(n) for n in FILES):
+        raise ValueError("Incomplete or corrupt checkpoint")
     state = torch.load(path / "training.pt", map_location="cpu", weights_only=True)
-    if state["identity"] != identity:
-        raise ValueError("Checkpoint config, revisions, source SHA, prompt or dataset differ")
-    if state["parameters"] != [n for n, p in model.named_parameters() if p.requires_grad]:
-        raise ValueError("Optimizer parameter order changed")
-    step = int(path.name[11:])
     progress = state["progress"]
-    validate_progress(progress, identity["row_ids"], step)
+    validate_progress(progress, state["identity"]["row_ids"], step)
     if state["scheduler"]["last_epoch"] != step:
         raise ValueError("Scheduler and successful updates disagree")
     with (path / "loss.jsonl").open() as f:
         if [json.loads(line)["row_id"] for line in f] != progress["completed"]:
             raise ValueError("Checkpoint loss history differs from completed rows")
+    return hashes, state
+
+
+def latest_valid(root):
+    for step, _, path in sorted(checkpoint_entries(root), reverse=True):
+        if path.is_symlink() or not (path / "manifest.json").is_file():
+            continue
+        try:
+            hashes, state = read_checkpoint(path, step)
+        except (ValueError, KeyError, TypeError, EOFError, pickle.UnpicklingError,
+                FileNotFoundError, RuntimeError) as exc:
+            warnings.warn(f"Skipping corrupt checkpoint {path}: {exc}", RuntimeWarning)
+            continue
+        return path, hashes, state
+    raise ValueError("No committed checkpoint found or all checkpoints corrupt")
+
+
+def latest_checkpoint(root):
+    return latest_valid(root)[0]
+
+
+def restore_checkpoint(root, model, optimizer, scheduler, identity, language, merger):
+    path, hashes, state = latest_valid(root)
+    if state["identity"] != identity:
+        raise ValueError("Checkpoint config, revisions, source SHA, prompt or dataset differ")
+    if state["parameters"] != [n for n, p in model.named_parameters() if p.requires_grad]:
+        raise ValueError("Optimizer parameter order changed")
+    progress = state["progress"]
     initialize_continued(model, language, merger, path, hashes["adapter_model.safetensors"])
     optimizer.load_state_dict(state["optimizer"])
     scheduler.load_state_dict(state["scheduler"])

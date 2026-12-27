@@ -2,6 +2,7 @@
 from contextlib import ExitStack, nullcontext
 import hashlib
 import json
+import signal
 import tempfile
 import unittest
 from pathlib import Path
@@ -41,12 +42,15 @@ class LoopTest(unittest.TestCase):
     def test_interrupt_during_retry(self):
         self.run_loop(4, interrupt=True)
 
+    def test_sigterm_after_oom_without_update(self):
+        self.run_loop(4, interrupt=True, terminate=True)
+
     def test_stage3_smoke_and_stress(self):
         for count in (3, 32):
             with self.subTest(count=count):
                 self.run_loop(count, interrupt=False)
 
-    def run_loop(self, count, interrupt):
+    def run_loop(self, count, interrupt, terminate=False):
         with tempfile.TemporaryDirectory() as d, ExitStack() as stack:
             cfg = load_config("configs/amazon_v2_continued.yaml" if interrupt else
                               "configs/amazon_v2_stage3.yaml")
@@ -68,8 +72,12 @@ class LoopTest(unittest.TestCase):
                             row_id=items[0][0]["row_id"], image_grid_thw=torch.tensor([[1, size, size]]))
 
             retried = []
+            main_rows = []
+            handlers = {}
             def inject(update, batch, event, optimizer):
-                if event["stage"] == "main" and event["row_id"] in (1, 2):
+                if event["stage"] == "main":
+                    main_rows.append(event["row_id"])
+                if event["stage"] == "main" and (len(main_rows) == 1 if terminate else event["row_id"] in (1, 2)):
                     def update(batch, event):
                         event["phase"] = "backward"
                         raise torch.cuda.OutOfMemoryError("injected backward failure")
@@ -77,7 +85,11 @@ class LoopTest(unittest.TestCase):
                     retried.append(event["row_id"])
                     if len(retried) == 2:
                         raise InterruptedError
-                return guarded(update, batch, event, optimizer)
+                result = guarded(update, batch, event, optimizer)
+                if terminate and len(main_rows) == 1:
+                    torch.rand(1)
+                    handlers[signal.SIGTERM](signal.SIGTERM, None)
+                return result
 
             guarded = train.guarded_update
             for key, value in dict(load_config=lambda _: cfg, load_split=lambda *_: rows,
@@ -86,7 +98,7 @@ class LoopTest(unittest.TestCase):
                                    prepare_model_for_kbit_training=lambda model, **_: model,
                                    VisionCollator=lambda *_: collate, guarded_update=inject if interrupt else guarded).items():
                 stack.enter_context(patch.object(train, key, value))
-            stack.enter_context(patch("signal.signal"))
+            stack.enter_context(patch("signal.signal", side_effect=handlers.__setitem__))
             stack.enter_context(patch("torch.autocast", return_value=nullcontext()))
             stack.enter_context(patch("torch.cuda.reset_peak_memory_stats"))
             if not interrupt:
@@ -98,12 +110,24 @@ class LoopTest(unittest.TestCase):
                 from scripts.check_merger_adapter import check_coverage
                 check_coverage(out, count)
                 return
-            with patch("sys.argv", ["train"]), self.assertRaises(InterruptedError):
+            with patch("sys.argv", ["train"]), self.assertRaises(SystemExit if terminate else InterruptedError):
                 train.main()
+            if terminate:
+                initial = torch.load(out / "checkpoint-0/training.pt", weights_only=True)
+                saved = torch.load(out / "checkpoint-0-g1/training.pt", weights_only=True)
+                self.assertEqual(initial["progress"]["cursor"], 0)
+                self.assertEqual(saved["progress"]["cursor"], 1)
+                self.assertEqual(saved["progress"]["completed"], [])
+                self.assertEqual(saved["progress"]["retry"][0][0], main_rows[0])
+                self.assertFalse(torch.equal(initial["rng"]["torch"], saved["rng"]["torch"]))
             with patch("sys.argv", ["train", "--resume"]):
                 train.main()
             loss = [json.loads(line) for line in (out / "loss.jsonl").read_text().splitlines()]
             self.assertEqual(sorted(r["row_id"] for r in loss), [1, 2, 3, 4])
             self.assertEqual([r["step"] for r in loss], [1, 2, 3, 4])
-            self.assertEqual([r["stage"] for r in loss], ["main", "main", "retry", "retry"])
+            if terminate:
+                self.assertEqual(sorted(main_rows), ids)
+                self.assertEqual(retried, [main_rows[0]])
+            else:
+                self.assertEqual([r["stage"] for r in loss], ["main", "main", "retry", "retry"])
             self.assertEqual(json.loads((out / "coverage.json").read_text())["missing_updates"], 0)

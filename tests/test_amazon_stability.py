@@ -152,6 +152,21 @@ class ResumeTests(unittest.TestCase):
         for actual, wanted in zip(self.params, expected):
             self.assertTrue(torch.equal(actual, wanted))
 
+    def test_same_step_generation_and_corrupt_fallback(self):
+        legacy = latest_checkpoint(self.root)
+        original = (legacy / "manifest.json").read_bytes()
+        for generation in range(1, 12):
+            random.random()
+            save_checkpoint(self.root, self.model, self.opt, self.schedule, self.identity,
+                            {**self.progress, "counts": {"attempt": generation}})
+        self.assertEqual(latest_checkpoint(self.root).name, "checkpoint-1-g11")
+        (self.root / "checkpoint-1-g11" / "training.pt").write_bytes(b"bad")
+        (self.root / "checkpoint-1-g12").mkdir()
+        with self.assertWarnsRegex(RuntimeWarning, "corrupt"):
+            restored = self.restore(self.identity)
+        self.assertEqual(restored["counts"], {"attempt": 10})
+        self.assertEqual((legacy / "manifest.json").read_bytes(), original)
+
     def test_refuse_mismatch_and_corruption(self):
         for key in ("dataset_revision", "config", "initial_sha256", "row_ids"):
             with self.assertRaisesRegex(ValueError, "differ"):
@@ -159,5 +174,5 @@ class ResumeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_progress({**self.progress, "completed": [3]}, self.identity["row_ids"], 1)
         (latest_checkpoint(self.root) / "training.pt").write_bytes(b"interrupted")
-        with self.assertRaisesRegex(ValueError, "corrupt"):
+        with self.assertWarns(RuntimeWarning), self.assertRaisesRegex(ValueError, "corrupt"):
             self.restore(self.identity)

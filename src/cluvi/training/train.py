@@ -301,11 +301,10 @@ def main():
                 if not resumable:
                     return
                 if stop_requested or step == total or (step and step % tc["save_steps"] == 0):
-                    if not (output / f"checkpoint-{step}").exists():
-                        progress.update(counts=dict(counts), merger_checked=merger_update_checked)
-                        save_checkpoint(output, model, optimizer, scheduler, identity, progress)
-                if stop_requested:
-                    raise SystemExit("Stopped at a safe boundary. Use --resume to continue.")
+                    progress.update(counts=dict(counts), merger_checked=merger_update_checked)
+                    save_checkpoint(output, model, optimizer, scheduler, identity, progress)
+                    if stop_requested:
+                        raise SystemExit("Stopped at a safe boundary. Use --resume to continue.")
 
             def update(batch, event):
                 nonlocal merger_update_checked

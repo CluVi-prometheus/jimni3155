@@ -137,7 +137,10 @@ IDs, cursor, completed IDs, retry queue, terminal failures and log snapshots.
 A temporary directory is renamed after writing the checksum manifest.
 The latest published checkpoint must match checksums, source weight SHA,
 config, revisions, prompt, dataset and parameter order. Hidden partial saves
-are ignored. A corrupt published checkpoint stops restoration.
+are ignored. Same-step saves preserve `checkpoint-N` and add `checkpoint-N-g1`,
+`checkpoint-N-g2` and so on. Resume checks steps and generations in descending
+numeric order, warns on corrupt snapshots and uses the newest valid one.
+A run identity or parameter order mismatch still stops restoration.
 
 After a hard crash, work since the last committed checkpoint must be replayed.
 Restoring both weights and logs avoids double application. Interrupted logs
