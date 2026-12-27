@@ -48,3 +48,35 @@ def retry_caps(max_pixels, minimum, attempts, factor):
         max_pixels = max(minimum, int(max_pixels * factor))
         caps.append(max_pixels)
     return caps
+
+
+def guarded_update(update, batch, event, optimizer):
+    """Return None only for a recoverable CUDA OOM before optimizer mutation."""
+    import gc
+    optimizer.zero_grad(set_to_none=True)
+    try:
+        return update(batch, event)
+    except torch.cuda.OutOfMemoryError as exc:
+        event["error"] = str(exc)
+        event["fatal"] = event.get("phase") not in {"transfer", "forward", "loss", "backward", "clip"}
+    finally:
+        optimizer.zero_grad(set_to_none=True)
+    # The exception traceback (and its graph) must be gone before collecting.
+    gc.collect()
+    torch.cuda.empty_cache()
+    return None
+
+
+def smaller_batches(item, original, caps, minimum, collator, processor, skipped):
+    previous = original
+    for cap in caps:
+        batch = collator([item], pixels={"min_pixels": minimum, "max_pixels": cap})
+        info = describe(batch, processor)
+        if info["image_count"] != original["image_count"]:
+            raise RuntimeError("Adaptive retry changed image count")
+        if (info["visual_tokens"] >= previous["visual_tokens"]
+                or info["processed_wh"] == previous["processed_wh"]):
+            skipped.append(dict(cap=cap, **info))
+            continue
+        yield cap, batch, info
+        previous = info

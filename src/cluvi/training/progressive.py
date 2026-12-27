@@ -1,4 +1,4 @@
-"""V2 uses one ordinary PEFT adapter, with frozen language projections."""
+"""Initialize frozen-language V2 or continue training a complete adapter."""
 import hashlib
 import json
 from pathlib import Path
@@ -11,18 +11,42 @@ from .lora_targets import is_merger, verify_adapter_scope
 V0_SHA = "74af8ca602c093a0eb6aafe4fee00c517781eaa836e35e36afee4aa8d6d3e5f0"
 
 
-def verify_source(directory, config):
+def verify_source(directory, config, expected_sha=V0_SHA):
     path = Path(directory)
     saved = json.loads((path / "adapter_config.json").read_text())
     for key in ("r", "lora_alpha", "lora_dropout", "bias", "task_type", "use_rslora",
                 "use_dora", "rank_pattern", "alpha_pattern", "fan_in_fan_out"):
         if saved.get(key, False) != getattr(config, key) and (saved.get(key) or getattr(config, key)):
-            raise ValueError(f"Incompatible V0 {key}")
+            raise ValueError(f"Incompatible source adapter {key}")
     weights = path / "adapter_model.safetensors"
     with weights.open("rb") as f:
-        if hashlib.file_digest(f, "sha256").hexdigest() != V0_SHA:
-            raise ValueError("Expected pinned V0 adapter weights")
+        if hashlib.file_digest(f, "sha256").hexdigest() != expected_sha:
+            raise ValueError("Source adapter SHA256 mismatch")
     return weights
+
+
+@torch.no_grad()
+def initialize_continued(model, language, merger, directory, expected_sha):
+    """Copy a complete adapter into explicitly selected, trainable PEFT targets."""
+    names = language + list(merger)
+    verify_adapter_scope(model, names, training=True)
+    weights = verify_source(directory, model.peft_config["default"], expected_sha)
+    params = dict(model.named_parameters())
+    expected = {f"base_model.model.{name}.lora_{letter}.weight"
+                for name in names for letter in "AB"}
+    with safe_open(str(weights), framework="pt", device="cpu") as source:
+        if set(source.keys()) != expected:
+            raise RuntimeError("Initial adapter tensor names differ from language + merger targets")
+        for key in sorted(expected):
+            param = params[key.removesuffix(".weight") + ".default.weight"]
+            original = source.get_tensor(key)
+            if param.shape != original.shape or not torch.isfinite(original).all():
+                raise RuntimeError(f"Invalid source tensor: {key}")
+            param.copy_(original)
+            if not torch.equal(param.cpu(), original):
+                raise RuntimeError(f"Initial adapter tensor differs: {key}")
+    return {"sha256": expected_sha, "language_tensors": 2 * len(language),
+            "merger_tensors": 2 * len(merger), "verified": True}
 
 
 @torch.no_grad()
