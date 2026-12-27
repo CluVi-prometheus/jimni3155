@@ -5,7 +5,9 @@ if (( $# > 1 )); then echo "Usage: $0 [destination]" >&2; exit 2; fi
 dest="${1:-outputs/releases/amazon-stage3}"
 [[ "$dest" = /* ]] || dest="$root/$dest"
 "${PYTHON_BIN:-python}" - "$dest" <<'PY'
+import ctypes
 import hashlib
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -24,15 +26,21 @@ if dest.exists() or dest.is_symlink():
     sys.exit(f"Refusing to overwrite {dest}")
 dest.parent.mkdir(parents=True, exist_ok=True)
 with TemporaryDirectory(dir=dest.parent) as tmp:
+    staging = Path(tmp) / "release"
+    staging.mkdir()
     for name, digest in expected.items():
         source = hf_hub_download(repo_id=repo, filename=name, revision=revision, token=True)
-        target = Path(tmp) / name
+        target = staging / name
         shutil.copyfile(source, target)
         with target.open("rb") as stream:
             if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
                 sys.exit(f"SHA-256 mismatch for {name}")
-    dest.mkdir()
-    for name in expected:
-        (Path(tmp) / name).rename(dest / name)
+    # Linux renameat2 checks destination absence in the same operation as publication.
+    rename = ctypes.CDLL(None, use_errno=True).renameat2
+    rename.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+    AT_FDCWD, RENAME_NOREPLACE = -100, 1
+    if rename(AT_FDCWD, os.fsencode(staging), AT_FDCWD, os.fsencode(dest), RENAME_NOREPLACE):
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error), dest)
 print(f"Verified Amazon Stage 3 adapter at {dest}")
 PY
